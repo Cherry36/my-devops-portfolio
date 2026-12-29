@@ -1,0 +1,84 @@
+{
+  "name": "Charan Teja Gadde",
+  "hero": {
+    "badge": "Open to DevOps & Cloud roles",
+    "title": "DevOps Engineer (Fresher)",
+    "desc": "B.Tech IT graduate (2026) with hands-on AWS DevOps training. I build CI/CD pipelines with Jenkins, deploy with Docker, Kubernetes and Ansible, and I built Deploy Doctor, a Python tool that explains failed Jenkins builds.",
+    "terminal": "git push origin main && echo \"learning every day\""
+  },
+  "stats": [
+    { "num": "5", "label": "Projects" },
+    { "num": "15+", "label": "Tools & Tech" },
+    { "num": "4 mo", "label": "AWS DevOps Training" }
+  ],
+  "about": {
+    "paragraphs": [
+      "Hi! I'm Charan Teja Gadde, a B.Tech Information Technology graduate (2026) starting my career in DevOps.",
+      "I completed a four-month AWS DevOps training and internship at SRISH Software Technologies, Hyderabad (Jan–Apr 2026). There I built four hands-on projects: CI/CD with Jenkins, SonarQube and JFrog, deployment to Linux servers with Ansible, and containers with Docker, Kubernetes and Helm.",
+      "After the training I built my own project, Deploy Doctor. It watches Jenkins, reads the log of every failed build and sends the cause and the fix to Telegram.",
+      "Right now I am improving my Python and shell scripting, and I am looking for an entry-level DevOps or Cloud role where I can learn and contribute."
+    ],
+    "location": "Hyderabad, India",
+    "education": "B.Tech IT, 2026 · CGPA 7.85",
+    "status": "Open to Work ✓"
+  },
+  "links": {
+    "email": "charant779@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/charan-teja-gadde",
+    "github": "https://github.com/Cherry36"
+  },
+  "skills": [
+    { "cat": "Cloud", "icon": "fa-cloud", "tags": ["AWS", "EC2", "VPC", "IAM", "S3", "Route 53", "ELB", "Auto Scaling", "EBS"] },
+    { "cat": "CI/CD & Build", "icon": "fa-gears", "tags": ["Jenkins", "Maven", "SonarQube", "JFrog Artifactory", "Nexus", "Apache Tomcat"] },
+    { "cat": "Containers & Config", "icon": "fa-cubes", "tags": ["Docker", "Kubernetes", "Helm", "Ansible"] },
+    { "cat": "Version Control & OS", "icon": "fa-code-branch", "tags": ["Git", "GitHub", "Red Hat Linux 9", "Windows"] },
+    { "cat": "Programming (basic)", "icon": "fa-terminal", "tags": ["Python", "Flask", "pytest", "SQLite", "REST APIs"] }
+  ],
+  "projects": [
+    {
+      "icon": "🩺",
+      "name": "Deploy Doctor – Jenkins Build Failure Assistant",
+      "badge": "Own project",
+      "featured": true,
+      "desc": "When a Jenkins build fails, Deploy Doctor reads the console log, finds the cause using 10 rules for common errors (Maven, port in use, permissions, memory, disk, Docker, Git) and sends the problem, the error line and the fix to Telegram. It checks Jenkins every 30 seconds through the REST API, saves every failure in SQLite so the same build never alerts twice, and shows the history on a Flask dashboard. Covered by 9 pytest tests.",
+      "tags": ["Python", "Jenkins REST API", "SQLite", "Flask", "Telegram Bot API", "pytest"],
+      "github": "https://github.com/Cherry36/deploy-doctor"
+    },
+    {
+      "icon": "🐳",
+      "name": "CI/CD with Docker, Kubernetes and Jenkins",
+      "badge": "Training",
+      "featured": false,
+      "desc": "A Jenkins pipeline builds a Java app with Maven, packs it into a Docker image with Tomcat, pushes it to Docker Hub and deploys it to Kubernetes with Helm. Rolling updates keep the app up during a release, and an HPA scales pods with CPU load.",
+      "tags": ["Jenkins", "Docker", "Kubernetes", "Helm"],
+      "github": "https://github.com/Cherry36/04-docker-kubernetes-helm-jenkins"
+    },
+    {
+      "icon": "🖥️",
+      "name": "VM Deployment with Jenkins and Ansible",
+      "badge": "Training",
+      "featured": false,
+      "desc": "Jenkins builds the WAR file and Ansible roles install Java and Tomcat and deploy the app to 3 Linux VMs, one server at a time, so every server is set up the same way.",
+      "tags": ["Jenkins", "Ansible", "Tomcat", "Linux"],
+      "github": "https://github.com/Cherry36/03-jenkins-ansible-vm-deploy"
+    },
+    {
+      "icon": "⚙️",
+      "name": "Jenkins Scripted Pipeline",
+      "badge": "Training",
+      "featured": false,
+      "desc": "Every Git commit triggers the pipeline through a GitHub webhook: Maven build and tests, SonarQube analysis with a quality gate, upload to JFrog Artifactory and deployment to Tomcat.",
+      "tags": ["Jenkins", "Maven", "SonarQube", "JFrog", "Tomcat"],
+      "github": "https://github.com/Cherry36/02-jenkins-scripted-pipeline"
+    },
+    {
+      "icon": "🔧",
+      "name": "Manual DevOps Setup",
+      "badge": "Training",
+      "featured": false,
+      "desc": "A Java web app taken through the full flow by hand: built with Maven, checked with SonarQube, stored in JFrog Artifactory and deployed to Tomcat.",
+      "tags": ["Maven", "SonarQube", "JFrog", "Tomcat"],
+      "github": "https://github.com/Cherry36/01-maven-sonarqube-jfrog-tomcat"
+    }
+  ]
+}

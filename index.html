@@ -243,6 +243,8 @@ body.admin-mode .admin-bar{display:flex;}
 </head>
 <body>
 
+<div id="progress-bar"></div>
+
 <!-- ══════════ NAV ══════════ -->
 <nav>
   <div class="nav-logo">CTG<span>.dev</span></div>
@@ -254,6 +256,9 @@ body.admin-mode .admin-bar{display:flex;}
     <li><a href="#contact">Contact</a></li>
     <li><a href="resume.pdf" target="_blank">Resume</a></li>
   </ul>
+  <div class="nav-right">
+    <button class="admin-btn" id="adminBtn" onclick="openAdmin()"><i class="fas fa-shield-halved"></i> Admin</button>
+  </div>
 </nav>
 
 <!-- ══════════ HERO ══════════ -->
@@ -262,20 +267,17 @@ body.admin-mode .admin-bar{display:flex;}
   <div class="hero-orb hero-orb-1"></div>
   <div class="hero-orb hero-orb-2"></div>
   <div class="hero-content">
-    <div class="hero-badge"><span class="dot"></span>Open to DevOps &amp; Cloud roles</div>
-    <h1 class="hero-name">Charan Teja<br>Gadde</h1>
-    <div class="hero-sub">// DevOps Engineer (Fresher)</div>
-    <p class="hero-desc">B.Tech IT graduate (2026) with hands-on AWS DevOps training. I build CI/CD pipelines with Jenkins, deploy with Docker, Kubernetes and Ansible, and I built Deploy Doctor, a Python tool that explains failed Jenkins builds.</p>
+    <div class="hero-badge"><span class="dot"></span><span id="hero-badge"></span></div>
+    <h1 class="hero-name" id="hero-name"></h1>
+    <div class="hero-sub" id="hero-title"></div>
+    <p class="hero-desc" id="hero-desc"></p>
     <div class="hero-ctas">
       <a href="#projects" class="btn-primary"><i class="fas fa-rocket"></i>View Projects</a>
       <a href="resume.pdf" target="_blank" class="btn-outline"><i class="fas fa-file-lines"></i>My Resume</a>
     </div>
-    <div class="hero-stats">
-      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Projects</div></div>
-      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Tools &amp; Tech</div></div>
-      <div class="stat"><div class="stat-num">4 mo</div><div class="stat-label">AWS DevOps Training</div></div>
-    </div>
-    <div class="terminal-line">git push origin main &amp;&amp; echo "learning every day"<span class="cursor"></span></div>
+    <div class="hero-stats" id="hero-stats"></div>
+    <div class="terminal-line"><span id="hero-terminal"></span><span class="cursor"></span></div>
+    <div style="margin-top:22px;"><button class="edit-btn" onclick="openEditProfile()"><i class="fas fa-pen"></i> Edit profile, about &amp; links</button></div>
   </div>
 </section>
 <hr class="divider"/>
@@ -288,23 +290,11 @@ body.admin-mode .admin-bar{display:flex;}
       <h2 class="section-title">About Me</h2>
       <p class="section-sub">Who I am and what I am working on.</p>
     </div>
+    <button class="edit-btn" onclick="openEditProfile()"><i class="fas fa-pen"></i> Edit About</button>
   </div>
   <div class="about-grid">
-    <div class="about-text">
-      <p>Hi! I'm <strong>Charan Teja Gadde</strong>, a B.Tech Information Technology graduate (2026) starting my career in DevOps.</p>
-      <p>I completed a four-month <strong>AWS DevOps training and internship</strong> at SRISH Software Technologies, Hyderabad (Jan&ndash;Apr 2026). There I built four hands-on projects: CI/CD with Jenkins, SonarQube and JFrog, deployment to Linux servers with Ansible, and containers with Docker, Kubernetes and Helm.</p>
-      <p>After the training I built my own project, <strong>Deploy Doctor</strong>. It watches Jenkins, reads the log of every failed build and sends the cause and the fix to Telegram.</p>
-      <p>Right now I am improving my Python and shell scripting, and I am looking for an entry-level DevOps or Cloud role where I can learn and contribute.</p>
-    </div>
-    <div class="info-card">
-      <div class="info-row"><div class="info-icon"><i class="fas fa-user"></i></div><div class="info-label">Name</div><div class="info-val">Charan Teja Gadde</div></div>
-      <div class="info-row"><div class="info-icon"><i class="fas fa-map-pin"></i></div><div class="info-label">Location</div><div class="info-val">Hyderabad, India</div></div>
-      <div class="info-row"><div class="info-icon"><i class="fas fa-envelope"></i></div><div class="info-label">Email</div><div class="info-val"><a href="mailto:charant779@gmail.com">charant779@gmail.com</a></div></div>
-      <div class="info-row"><div class="info-icon"><i class="fab fa-linkedin"></i></div><div class="info-label">LinkedIn</div><div class="info-val"><a href="https://www.linkedin.com/in/charan-teja-gadde" target="_blank">charan-teja-gadde</a></div></div>
-      <div class="info-row"><div class="info-icon"><i class="fab fa-github"></i></div><div class="info-label">GitHub</div><div class="info-val"><a href="https://github.com/Cherry36" target="_blank">Cherry36</a></div></div>
-      <div class="info-row"><div class="info-icon"><i class="fas fa-graduation-cap"></i></div><div class="info-label">Education</div><div class="info-val">B.Tech IT, 2026 &middot; CGPA 7.85</div></div>
-      <div class="info-row"><div class="info-icon"><i class="fas fa-circle-check"></i></div><div class="info-label">Status</div><div class="info-val" style="color:var(--accent3);">Open to Work &#10003;</div></div>
-    </div>
+    <div class="about-text" id="about-text"></div>
+    <div class="info-card" id="info-card"></div>
   </div>
 </section>
 <hr class="divider"/>
@@ -317,19 +307,9 @@ body.admin-mode .admin-bar{display:flex;}
       <h2 class="section-title">Tech Stack</h2>
       <p class="section-sub">Tools I have used in my training and projects.</p>
     </div>
+    <button class="edit-btn" onclick="openEditSkills()"><i class="fas fa-pen"></i> Edit Skills</button>
   </div>
-  <div class="skills-grid">
-    <div class="skill-card"><div class="skill-cat"><i class="fas fa-cloud"></i>Cloud</div><div class="skill-tags">
-      <span class="skill-tag">AWS</span><span class="skill-tag">EC2</span><span class="skill-tag">VPC</span><span class="skill-tag">IAM</span><span class="skill-tag">S3</span><span class="skill-tag">Route 53</span><span class="skill-tag">ELB</span><span class="skill-tag">Auto Scaling</span><span class="skill-tag">EBS</span></div></div>
-    <div class="skill-card"><div class="skill-cat"><i class="fas fa-gears"></i>CI/CD &amp; Build</div><div class="skill-tags">
-      <span class="skill-tag">Jenkins</span><span class="skill-tag">Maven</span><span class="skill-tag">SonarQube</span><span class="skill-tag">JFrog Artifactory</span><span class="skill-tag">Nexus</span><span class="skill-tag">Apache Tomcat</span></div></div>
-    <div class="skill-card"><div class="skill-cat"><i class="fas fa-cubes"></i>Containers &amp; Config</div><div class="skill-tags">
-      <span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">Helm</span><span class="skill-tag">Ansible</span></div></div>
-    <div class="skill-card"><div class="skill-cat"><i class="fas fa-code-branch"></i>Version Control &amp; OS</div><div class="skill-tags">
-      <span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">Red Hat Linux 9</span><span class="skill-tag">Windows</span></div></div>
-    <div class="skill-card"><div class="skill-cat"><i class="fas fa-terminal"></i>Programming (basic)</div><div class="skill-tags">
-      <span class="skill-tag">Python</span><span class="skill-tag">Flask</span><span class="skill-tag">pytest</span><span class="skill-tag">SQLite</span><span class="skill-tag">REST APIs</span></div></div>
-  </div>
+  <div class="skills-grid" id="skills-grid"></div>
 </section>
 <hr class="divider"/>
 
@@ -339,67 +319,11 @@ body.admin-mode .admin-bar{display:flex;}
     <div class="section-info">
       <div class="section-tag">03 // projects</div>
       <h2 class="section-title">DevOps Projects</h2>
-      <p class="section-sub">My own project and the four projects from my AWS DevOps training.</p>
+      <p class="section-sub">My own project and the projects from my AWS DevOps training.</p>
     </div>
+    <button class="edit-btn" onclick="openEditProject(-1)"><i class="fas fa-plus"></i> Add Project</button>
   </div>
-  <div class="projects-grid">
-
-    <div class="project-card featured">
-      <div class="proj-header">
-        <div class="proj-icon">&#129658;</div>
-        <div class="proj-links"><a class="proj-link" href="https://github.com/Cherry36/deploy-doctor" target="_blank" title="GitHub"><i class="fab fa-github"></i></a></div>
-      </div>
-      <div class="proj-name">Deploy Doctor &ndash; Jenkins Build Failure Assistant<span class="proj-badge">Own project</span></div>
-      <p class="proj-desc">When a Jenkins build fails, Deploy Doctor reads the console log, finds the cause using 10 rules for common errors (Maven, port in use, permissions, memory, disk, Docker, Git) and sends the problem, the error line and the fix to Telegram. It checks Jenkins every 30 seconds through the REST API, saves every failure in SQLite so the same build never alerts twice, and shows the history on a Flask dashboard. Covered by 9 pytest tests.</p>
-      <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Jenkins REST API</span><span class="proj-tag">SQLite</span><span class="proj-tag">Flask</span><span class="proj-tag">Telegram Bot API</span><span class="proj-tag">pytest</span></div>
-      <a class="proj-card-link" href="https://github.com/Cherry36/deploy-doctor" target="_blank"><i class="fab fa-github"></i>View code</a>
-    </div>
-
-    <div class="project-card">
-      <div class="proj-header">
-        <div class="proj-icon">&#128051;</div>
-        <div class="proj-links"><a class="proj-link" href="https://github.com/Cherry36/04-docker-kubernetes-helm-jenkins" target="_blank" title="GitHub"><i class="fab fa-github"></i></a></div>
-      </div>
-      <div class="proj-name">CI/CD with Docker, Kubernetes and Jenkins<span class="proj-badge">Training</span></div>
-      <p class="proj-desc">A Jenkins pipeline builds a Java app with Maven, packs it into a Docker image with Tomcat, pushes it to Docker Hub and deploys it to Kubernetes with Helm. Rolling updates keep the app up during a release, and an HPA scales pods with CPU load.</p>
-      <div class="proj-tags"><span class="proj-tag">Jenkins</span><span class="proj-tag">Docker</span><span class="proj-tag">Kubernetes</span><span class="proj-tag">Helm</span></div>
-      <a class="proj-card-link" href="https://github.com/Cherry36/04-docker-kubernetes-helm-jenkins" target="_blank"><i class="fab fa-github"></i>View code</a>
-    </div>
-
-    <div class="project-card">
-      <div class="proj-header">
-        <div class="proj-icon">&#128421;&#65039;</div>
-        <div class="proj-links"><a class="proj-link" href="https://github.com/Cherry36/03-jenkins-ansible-vm-deploy" target="_blank" title="GitHub"><i class="fab fa-github"></i></a></div>
-      </div>
-      <div class="proj-name">VM Deployment with Jenkins and Ansible<span class="proj-badge">Training</span></div>
-      <p class="proj-desc">Jenkins builds the WAR file and Ansible roles install Java and Tomcat and deploy the app to 3 Linux VMs, one server at a time, so every server is set up the same way.</p>
-      <div class="proj-tags"><span class="proj-tag">Jenkins</span><span class="proj-tag">Ansible</span><span class="proj-tag">Tomcat</span><span class="proj-tag">Linux</span></div>
-      <a class="proj-card-link" href="https://github.com/Cherry36/03-jenkins-ansible-vm-deploy" target="_blank"><i class="fab fa-github"></i>View code</a>
-    </div>
-
-    <div class="project-card">
-      <div class="proj-header">
-        <div class="proj-icon">&#9881;&#65039;</div>
-        <div class="proj-links"><a class="proj-link" href="https://github.com/Cherry36/02-jenkins-scripted-pipeline" target="_blank" title="GitHub"><i class="fab fa-github"></i></a></div>
-      </div>
-      <div class="proj-name">Jenkins Scripted Pipeline<span class="proj-badge">Training</span></div>
-      <p class="proj-desc">Every Git commit triggers the pipeline through a GitHub webhook: Maven build and tests, SonarQube analysis with a quality gate, upload to JFrog Artifactory and deployment to Tomcat.</p>
-      <div class="proj-tags"><span class="proj-tag">Jenkins</span><span class="proj-tag">Maven</span><span class="proj-tag">SonarQube</span><span class="proj-tag">JFrog</span><span class="proj-tag">Tomcat</span></div>
-      <a class="proj-card-link" href="https://github.com/Cherry36/02-jenkins-scripted-pipeline" target="_blank"><i class="fab fa-github"></i>View code</a>
-    </div>
-
-    <div class="project-card">
-      <div class="proj-header">
-        <div class="proj-icon">&#128295;</div>
-        <div class="proj-links"><a class="proj-link" href="https://github.com/Cherry36/01-maven-sonarqube-jfrog-tomcat" target="_blank" title="GitHub"><i class="fab fa-github"></i></a></div>
-      </div>
-      <div class="proj-name">Manual DevOps Setup<span class="proj-badge">Training</span></div>
-      <p class="proj-desc">A Java web app taken through the full flow by hand: built with Maven, checked with SonarQube, stored in JFrog Artifactory and deployed to Tomcat.</p>
-      <div class="proj-tags"><span class="proj-tag">Maven</span><span class="proj-tag">SonarQube</span><span class="proj-tag">JFrog</span><span class="proj-tag">Tomcat</span></div>
-      <a class="proj-card-link" href="https://github.com/Cherry36/01-maven-sonarqube-jfrog-tomcat" target="_blank"><i class="fab fa-github"></i>View code</a>
-    </div>
-
-  </div>
+  <div class="projects-grid" id="projects-grid"><p style="color:var(--text3)">Loading projects…</p></div>
 </section>
 <hr class="divider"/>
 
@@ -411,13 +335,10 @@ body.admin-mode .admin-bar{display:flex;}
       <h2 class="section-title">Get In Touch</h2>
       <p class="section-sub">Have an opportunity or a question? I'd be happy to hear from you.</p>
     </div>
+    <button class="edit-btn" onclick="openEditProfile()"><i class="fas fa-pen"></i> Edit Links</button>
   </div>
   <div class="contact-grid">
-    <div>
-      <div class="contact-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><div class="contact-label">Email</div><div class="contact-val"><a href="mailto:charant779@gmail.com">charant779@gmail.com</a></div></div></div>
-      <div class="contact-item"><div class="contact-icon"><i class="fab fa-linkedin"></i></div><div><div class="contact-label">LinkedIn</div><div class="contact-val"><a href="https://www.linkedin.com/in/charan-teja-gadde" target="_blank">linkedin.com/in/charan-teja-gadde</a></div></div></div>
-      <div class="contact-item"><div class="contact-icon"><i class="fab fa-github"></i></div><div><div class="contact-label">GitHub</div><div class="contact-val"><a href="https://github.com/Cherry36" target="_blank">github.com/Cherry36</a></div></div></div>
-    </div>
+    <div id="contact-list"></div>
     <div class="contact-form">
       <h3>Send a Message</h3>
       <div class="form-group"><label>YOUR NAME</label><input type="text" id="cf-name" placeholder="Your name"/></div>
@@ -430,17 +351,459 @@ body.admin-mode .admin-bar{display:flex;}
 <hr class="divider"/>
 
 <footer>
-  <p>&copy; 2026 <span>Charan Teja Gadde</span> &middot; DevOps Portfolio</p>
+  <p>&copy; 2026 <span id="footer-name">Charan Teja Gadde</span> &middot; DevOps Portfolio</p>
 </footer>
 
+<!-- ══════════ ADMIN BAR ══════════ -->
+<div class="admin-bar" id="adminBar">
+  <i class="fas fa-shield-halved"></i>
+  <span>Admin mode · saves go to GitHub</span>
+  <label class="admin-bar-logout" style="color:var(--accent);border-color:rgba(0,212,255,.4);cursor:pointer;">
+    <i class="fas fa-file-arrow-up"></i> Upload resume PDF
+    <input type="file" id="resumeFile" accept="application/pdf" style="display:none" onchange="uploadResume(this)"/>
+  </label>
+  <button class="admin-bar-logout" onclick="logout()">Logout</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══════════ ADMIN LOGIN ══════════ -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal admin-panel" style="max-width:520px;">
+    <button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title">Admin Login</div>
+    <div class="modal-sub">// Portfolio owner only</div>
+    <div class="form-group">
+      <label>GITHUB TOKEN</label>
+      <input type="password" id="tokenInput" placeholder="github_pat_..." autocomplete="off"/>
+    </div>
+    <div id="loginError" style="color:#ef4444;font-family:var(--font-mono);font-size:.72rem;margin-bottom:8px;display:none;"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="login()" id="loginBtn"><i class="fas fa-unlock"></i>Login</button>
+      <button class="btn-outline" onclick="closeModal('loginModal')">Cancel</button>
+    </div>
+    <details style="margin-top:18px;color:var(--text2);font-size:.8rem;line-height:1.7;">
+      <summary style="cursor:pointer;color:var(--accent);font-family:var(--font-mono);font-size:.72rem;">How to get a token (one time)</summary>
+      <ol style="margin:10px 0 0 18px;">
+        <li>GitHub → your photo → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+        <li>Name: <code>portfolio-admin</code>. Expiration: 90 days.</li>
+        <li>Repository access: <b>Only select repositories</b> → <code>my-devops-portfolio</code>.</li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+        <li><b>Generate token</b>, copy it, paste it here. Keep it safe like a password.</li>
+      </ol>
+      <p style="margin-top:8px;">The token is never saved in the website code. It stays only in this browser tab and is forgotten when you log out or close the tab.</p>
+    </details>
+  </div>
+</div>
+
+<!-- ══════════ EDIT PROFILE ══════════ -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal edit-modal">
+    <button class="modal-close" onclick="closeModal('profileModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title">Edit Profile</div>
+    <div class="modal-sub">// Hero, about, numbers and links</div>
+    <div class="form-row">
+      <div class="form-group"><label>NAME</label><input id="p-name"/></div>
+      <div class="form-group"><label>TITLE</label><input id="p-title"/></div>
+    </div>
+    <div class="form-group"><label>BADGE (top of page)</label><input id="p-badge"/></div>
+    <div class="form-group"><label>SHORT INTRO (hero)</label><textarea id="p-desc"></textarea></div>
+    <div class="form-group"><label>TERMINAL LINE</label><input id="p-terminal"/></div>
+    <div class="form-row">
+      <div class="form-group"><label>NUMBER 1</label><input id="p-s0n"/><input id="p-s0l" style="margin-top:6px;"/></div>
+      <div class="form-group"><label>NUMBER 2</label><input id="p-s1n"/><input id="p-s1l" style="margin-top:6px;"/></div>
+      <div class="form-group"><label>NUMBER 3</label><input id="p-s2n"/><input id="p-s2l" style="margin-top:6px;"/></div>
+    </div>
+    <div class="form-group"><label>ABOUT ME (leave an empty line between paragraphs)</label><textarea id="p-about" style="min-height:180px;"></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>LOCATION</label><input id="p-location"/></div>
+      <div class="form-group"><label>EDUCATION</label><input id="p-education"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>STATUS</label><input id="p-status"/></div>
+      <div class="form-group"><label>EMAIL</label><input id="p-email"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>LINKEDIN URL</label><input id="p-linkedin"/></div>
+      <div class="form-group"><label>GITHUB URL</label><input id="p-github"/></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="saveProfile()"><i class="fas fa-save"></i>Save</button>
+      <button class="btn-outline" onclick="closeModal('profileModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EDIT SKILLS ══════════ -->
+<div class="modal-overlay" id="skillsModal">
+  <div class="modal edit-modal">
+    <button class="modal-close" onclick="closeModal('skillsModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title">Edit Skills</div>
+    <div class="modal-sub">// One group per line → Group name: skill, skill, skill</div>
+    <div class="form-group"><textarea id="skills-text" style="min-height:240px;font-family:var(--font-mono);font-size:.8rem;"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="saveSkills()"><i class="fas fa-save"></i>Save</button>
+      <button class="btn-outline" onclick="closeModal('skillsModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EDIT PROJECT ══════════ -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal edit-modal">
+    <button class="modal-close" onclick="closeModal('projectModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-title" id="proj-modal-title">Add Project</div>
+    <div class="modal-sub">// Project details</div>
+    <input type="hidden" id="proj-index"/>
+    <div class="form-row">
+      <div class="form-group" style="flex:3;"><label>PROJECT NAME *</label><input id="proj-name"/></div>
+      <div class="form-group" style="flex:0 0 90px;"><label>ICON</label><input id="proj-icon" style="text-align:center;font-size:1.1rem;" placeholder="🚀"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>BADGE</label><input id="proj-badge" placeholder="Own project / Training"/></div>
+      <div class="form-group"><label>GITHUB URL</label><input id="proj-github" placeholder="https://github.com/Cherry36/..."/></div>
+    </div>
+    <div class="form-group"><label>DESCRIPTION</label><textarea id="proj-desc" style="min-height:110px;"></textarea></div>
+    <div class="form-group"><label>TOOLS (comma separated)</label><input id="proj-tags" placeholder="Docker, Kubernetes, AWS"/></div>
+    <div class="form-group"><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="proj-featured" style="width:auto;"/> Show as big featured card</label></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="saveProject()"><i class="fas fa-save"></i>Save</button>
+      <button class="btn-outline" onclick="closeModal('projectModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <script>
-function sendMail() {
-  var name = document.getElementById('cf-name').value.trim();
-  var msg = document.getElementById('cf-msg').value.trim();
-  var subject = encodeURIComponent('Portfolio message' + (name ? ' from ' + name : ''));
-  var body = encodeURIComponent(msg);
-  window.location.href = 'mailto:charant779@gmail.com?subject=' + subject + '&body=' + body;
+'use strict';
+
+/* Where the content lives. No passwords or keys are stored here. */
+const REPO = { owner: 'Cherry36', name: 'my-devops-portfolio', branch: 'main' };
+const API = 'https://api.github.com';
+
+let data = null;
+let token = sessionStorage.getItem('gh_token') || '';
+
+/* ───────── helpers ───────── */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+function safeUrl(u) {
+  u = String(u || '').trim();
+  return /^(https?:\/\/|mailto:)/i.test(u) ? u : '#';
+}
+function $(id) { return document.getElementById(id); }
+function openModal(id) { $(id).classList.add('open'); }
+function closeModal(id) { $(id).classList.remove('open'); }
+function toast(msg, type) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type || 'info');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => { t.className = 'toast'; }, 4000);
+}
+function busy(on) { $('progress-bar').classList.toggle('visible', on); }
+function shortLink(u) { return String(u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); }
+
+/* ───────── load + render ───────── */
+async function loadData() {
+  try {
+    const res = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    data = await res.json();
+    renderAll();
+  } catch (e) {
+    $('projects-grid').innerHTML = '<p style="color:#ef4444">Could not load data.json (' + esc(e.message) + ').</p>';
+  }
+}
+
+function renderAll() {
+  const h = data.hero || {};
+  document.title = data.name + ' | DevOps Portfolio';
+  $('hero-badge').textContent = h.badge || '';
+  const parts = String(data.name || '').split(' ');
+  const first = parts.length > 1 ? parts.slice(0, -1).join(' ') : parts[0];
+  const last = parts.length > 1 ? parts[parts.length - 1] : '';
+  $('hero-name').innerHTML = esc(first) + (last ? '<br>' + esc(last) : '');
+  $('hero-title').textContent = '// ' + (h.title || '');
+  $('hero-desc').textContent = h.desc || '';
+  $('hero-terminal').textContent = h.terminal || '';
+  $('hero-stats').innerHTML = (data.stats || []).map(s =>
+    '<div class="stat"><div class="stat-num">' + esc(s.num) + '</div><div class="stat-label">' + esc(s.label) + '</div></div>'
+  ).join('');
+  $('footer-name').textContent = data.name;
+
+  const a = data.about || {}, l = data.links || {};
+  $('about-text').innerHTML = (a.paragraphs || []).map(p => '<p>' + esc(p) + '</p>').join('');
+  const row = (icon, label, val) =>
+    '<div class="info-row"><div class="info-icon"><i class="' + icon + '"></i></div><div class="info-label">' + label + '</div><div class="info-val">' + val + '</div></div>';
+  $('info-card').innerHTML =
+    row('fas fa-user', 'Name', esc(data.name)) +
+    row('fas fa-map-pin', 'Location', esc(a.location)) +
+    row('fas fa-envelope', 'Email', '<a href="mailto:' + esc(l.email) + '">' + esc(l.email) + '</a>') +
+    row('fab fa-linkedin', 'LinkedIn', '<a href="' + esc(safeUrl(l.linkedin)) + '" target="_blank">' + esc(shortLink(l.linkedin).replace('linkedin.com/in/', '')) + '</a>') +
+    row('fab fa-github', 'GitHub', '<a href="' + esc(safeUrl(l.github)) + '" target="_blank">' + esc(shortLink(l.github).replace('github.com/', '')) + '</a>') +
+    row('fas fa-graduation-cap', 'Education', esc(a.education)) +
+    '<div class="info-row"><div class="info-icon"><i class="fas fa-circle-check"></i></div><div class="info-label">Status</div><div class="info-val" style="color:var(--accent3);">' + esc(a.status) + '</div></div>';
+
+  $('skills-grid').innerHTML = (data.skills || []).map(s =>
+    '<div class="skill-card"><div class="skill-cat"><i class="fas ' + esc(s.icon || 'fa-layer-group') + '"></i>' + esc(s.cat) + '</div><div class="skill-tags">' +
+    (s.tags || []).map(t => '<span class="skill-tag">' + esc(t) + '</span>').join('') + '</div></div>'
+  ).join('');
+
+  renderProjects();
+
+  $('contact-list').innerHTML =
+    contactItem('fas fa-envelope', 'Email', 'mailto:' + l.email, l.email) +
+    contactItem('fab fa-linkedin', 'LinkedIn', l.linkedin, shortLink(l.linkedin)) +
+    contactItem('fab fa-github', 'GitHub', l.github, shortLink(l.github));
+}
+
+function contactItem(icon, label, href, text) {
+  const target = href.indexOf('mailto:') === 0 ? '' : ' target="_blank"';
+  return '<div class="contact-item"><div class="contact-icon"><i class="' + icon + '"></i></div><div><div class="contact-label">' + label +
+    '</div><div class="contact-val"><a href="' + esc(safeUrl(href)) + '"' + target + '>' + esc(text) + '</a></div></div></div>';
+}
+
+function renderProjects() {
+  const list = data.projects || [];
+  if (!list.length) { $('projects-grid').innerHTML = '<p style="color:var(--text3)">No projects yet.</p>'; return; }
+  $('projects-grid').innerHTML = list.map((p, i) => {
+    const gh = safeUrl(p.github);
+    const link = gh !== '#'
+      ? '<a class="proj-card-link" href="' + esc(gh) + '" target="_blank"><i class="fab fa-github"></i>View code</a>' : '';
+    return '<div class="project-card' + (p.featured ? ' featured' : '') + '">' +
+      '<div class="proj-header"><div class="proj-icon">' + esc(p.icon || '🚀') + '</div>' +
+      (gh !== '#' ? '<div class="proj-links"><a class="proj-link" href="' + esc(gh) + '" target="_blank" title="GitHub"><i class="fab fa-github"></i></a></div>' : '') +
+      '</div>' +
+      '<div class="proj-name">' + esc(p.name) + (p.badge ? '<span class="proj-badge">' + esc(p.badge) + '</span>' : '') + '</div>' +
+      '<p class="proj-desc">' + esc(p.desc) + '</p>' +
+      '<div class="proj-tags">' + (p.tags || []).map(t => '<span class="proj-tag">' + esc(t) + '</span>').join('') + '</div>' +
+      link +
+      '<div class="proj-actions">' +
+        '<button class="proj-edit-btn" onclick="openEditProject(' + i + ')"><i class="fas fa-pen"></i>Edit</button>' +
+        '<button class="proj-edit-btn" onclick="moveProject(' + i + ',-1)" title="Move up"><i class="fas fa-arrow-up"></i></button>' +
+        '<button class="proj-edit-btn" onclick="moveProject(' + i + ',1)" title="Move down"><i class="fas fa-arrow-down"></i></button>' +
+        '<button class="proj-del-btn" onclick="deleteProject(' + i + ')"><i class="fas fa-trash"></i>Delete</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+/* ───────── contact form ───────── */
+function sendMail() {
+  const name = $('cf-name').value.trim();
+  const msg = $('cf-msg').value.trim();
+  const subject = encodeURIComponent('Portfolio message' + (name ? ' from ' + name : ''));
+  window.location.href = 'mailto:' + (data ? data.links.email : '') + '?subject=' + subject + '&body=' + encodeURIComponent(msg);
+}
+
+/* ───────── admin: login ───────── */
+function ghHeaders() {
+  return { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+}
+function openAdmin() {
+  if (document.body.classList.contains('admin-mode')) { toast('You are already logged in as admin.', 'info'); return; }
+  $('loginError').style.display = 'none';
+  $('tokenInput').value = '';
+  openModal('loginModal');
+  setTimeout(() => $('tokenInput').focus(), 100);
+}
+async function login() {
+  const t = $('tokenInput').value.trim();
+  const err = $('loginError');
+  if (!t) { err.textContent = '✗ Paste your GitHub token.'; err.style.display = 'block'; return; }
+  $('loginBtn').disabled = true;
+  busy(true);
+  try {
+    token = t;
+    const res = await fetch(API + '/repos/' + REPO.owner + '/' + REPO.name, { headers: ghHeaders() });
+    if (res.status === 401) throw new Error('Token is wrong or expired.');
+    if (!res.ok) throw new Error('This token cannot open the portfolio repo (HTTP ' + res.status + ').');
+    const repo = await res.json();
+    if (!repo.permissions || !repo.permissions.push) throw new Error('Token has no write access. Give it "Contents: Read and write".');
+    sessionStorage.setItem('gh_token', token);
+    enterAdmin();
+    closeModal('loginModal');
+    toast('✓ Logged in as admin', 'success');
+  } catch (e) {
+    token = '';
+    err.textContent = '✗ ' + e.message;
+    err.style.display = 'block';
+  } finally {
+    $('loginBtn').disabled = false;
+    busy(false);
+  }
+}
+function enterAdmin() {
+  document.body.classList.add('admin-mode');
+  $('adminBtn').classList.add('active');
+}
+function logout() {
+  token = '';
+  sessionStorage.removeItem('gh_token');
+  document.body.classList.remove('admin-mode');
+  $('adminBtn').classList.remove('active');
+  toast('Logged out', 'info');
+}
+
+/* ───────── admin: save to GitHub ───────── */
+function bytesToB64(bytes) {
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  return btoa(bin);
+}
+async function saveFile(path, b64, message) {
+  const url = API + '/repos/' + REPO.owner + '/' + REPO.name + '/contents/' + path;
+  let sha;
+  const cur = await fetch(url + '?ref=' + REPO.branch, { headers: ghHeaders(), cache: 'no-store' });
+  if (cur.ok) sha = (await cur.json()).sha;
+  else if (cur.status !== 404) throw new Error('Could not read ' + path + ' (HTTP ' + cur.status + ')');
+  const body = { message: message, content: b64, branch: REPO.branch };
+  if (sha) body.sha = sha;
+  const res = await fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders()), body: JSON.stringify(body) });
+  if (res.status === 401) { logout(); throw new Error('Token expired. Please log in again.'); }
+  if (!res.ok) throw new Error('Save failed (HTTP ' + res.status + ')');
+}
+async function saveData(message) {
+  busy(true);
+  try {
+    const json = JSON.stringify(data, null, 2) + '\n';
+    await saveFile('data.json', bytesToB64(new TextEncoder().encode(json)), message);
+    toast('✓ Saved. Live on the site in 1-2 minutes.', 'success');
+    return true;
+  } catch (e) {
+    toast('✗ ' + e.message, 'error');
+    return false;
+  } finally {
+    busy(false);
+  }
+}
+
+/* ───────── admin: profile ───────── */
+function openEditProfile() {
+  const h = data.hero || {}, a = data.about || {}, l = data.links || {}, s = data.stats || [];
+  $('p-name').value = data.name || '';
+  $('p-title').value = h.title || '';
+  $('p-badge').value = h.badge || '';
+  $('p-desc').value = h.desc || '';
+  $('p-terminal').value = h.terminal || '';
+  for (let i = 0; i < 3; i++) {
+    $('p-s' + i + 'n').value = (s[i] || {}).num || '';
+    $('p-s' + i + 'l').value = (s[i] || {}).label || '';
+  }
+  $('p-about').value = (a.paragraphs || []).join('\n\n');
+  $('p-location').value = a.location || '';
+  $('p-education').value = a.education || '';
+  $('p-status').value = a.status || '';
+  $('p-email').value = l.email || '';
+  $('p-linkedin').value = l.linkedin || '';
+  $('p-github').value = l.github || '';
+  openModal('profileModal');
+}
+async function saveProfile() {
+  data.name = $('p-name').value.trim();
+  data.hero = { badge: $('p-badge').value.trim(), title: $('p-title').value.trim(), desc: $('p-desc').value.trim(), terminal: $('p-terminal').value.trim() };
+  data.stats = [0, 1, 2].map(i => ({ num: $('p-s' + i + 'n').value.trim(), label: $('p-s' + i + 'l').value.trim() })).filter(s => s.num || s.label);
+  data.about = {
+    paragraphs: $('p-about').value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean),
+    location: $('p-location').value.trim(), education: $('p-education').value.trim(), status: $('p-status').value.trim()
+  };
+  data.links = { email: $('p-email').value.trim(), linkedin: $('p-linkedin').value.trim(), github: $('p-github').value.trim() };
+  renderAll();
+  if (await saveData('Update profile')) closeModal('profileModal');
+}
+
+/* ───────── admin: skills ───────── */
+function openEditSkills() {
+  $('skills-text').value = (data.skills || []).map(s => s.cat + ': ' + (s.tags || []).join(', ')).join('\n');
+  openModal('skillsModal');
+}
+async function saveSkills() {
+  const old = {};
+  (data.skills || []).forEach(s => { old[s.cat.toLowerCase()] = s.icon; });
+  data.skills = $('skills-text').value.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+    const i = line.indexOf(':');
+    const cat = (i >= 0 ? line.slice(0, i) : 'Skills').trim();
+    const tags = (i >= 0 ? line.slice(i + 1) : line).split(',').map(t => t.trim()).filter(Boolean);
+    return { cat: cat, icon: old[cat.toLowerCase()] || 'fa-layer-group', tags: tags };
+  });
+  renderAll();
+  if (await saveData('Update skills')) closeModal('skillsModal');
+}
+
+/* ───────── admin: projects ───────── */
+function openEditProject(i) {
+  const p = i >= 0 ? data.projects[i] : { icon: '🚀', name: '', badge: 'Own project', desc: '', tags: [], github: '', featured: false };
+  $('proj-modal-title').textContent = i >= 0 ? 'Edit Project' : 'Add Project';
+  $('proj-index').value = i;
+  $('proj-name').value = p.name || '';
+  $('proj-icon').value = p.icon || '';
+  $('proj-badge').value = p.badge || '';
+  $('proj-github').value = p.github || '';
+  $('proj-desc').value = p.desc || '';
+  $('proj-tags').value = (p.tags || []).join(', ');
+  $('proj-featured').checked = !!p.featured;
+  openModal('projectModal');
+}
+async function saveProject() {
+  const name = $('proj-name').value.trim();
+  if (!name) { toast('✗ Project name is required', 'error'); return; }
+  const p = {
+    icon: $('proj-icon').value.trim() || '🚀', name: name, badge: $('proj-badge').value.trim(),
+    featured: $('proj-featured').checked, desc: $('proj-desc').value.trim(),
+    tags: $('proj-tags').value.split(',').map(t => t.trim()).filter(Boolean), github: $('proj-github').value.trim()
+  };
+  const i = parseInt($('proj-index').value, 10);
+  data.projects = data.projects || [];
+  if (i >= 0) data.projects[i] = p; else data.projects.unshift(p);
+  renderProjects();
+  if (await saveData((i >= 0 ? 'Update' : 'Add') + ' project: ' + name)) closeModal('projectModal');
+}
+async function deleteProject(i) {
+  const p = data.projects[i];
+  if (!confirm('Delete "' + p.name + '" from the portfolio?')) return;
+  data.projects.splice(i, 1);
+  renderProjects();
+  await saveData('Delete project: ' + p.name);
+}
+async function moveProject(i, dir) {
+  const j = i + dir;
+  if (j < 0 || j >= data.projects.length) return;
+  const tmp = data.projects[i]; data.projects[i] = data.projects[j]; data.projects[j] = tmp;
+  renderProjects();
+  await saveData('Reorder projects');
+}
+
+/* ───────── admin: resume ───────── */
+function uploadResume(input) {
+  const f = input.files[0];
+  input.value = '';
+  if (!f) return;
+  if (f.type !== 'application/pdf') { toast('✗ Please choose a PDF file', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = async () => {
+    busy(true);
+    try {
+      await saveFile('resume.pdf', bytesToB64(new Uint8Array(reader.result)), 'Update resume');
+      toast('✓ Resume uploaded. Live in 1-2 minutes.', 'success');
+    } catch (e) {
+      toast('✗ ' + e.message, 'error');
+    } finally {
+      busy(false);
+    }
+  };
+  reader.readAsArrayBuffer(f);
+}
+
+/* ───────── start ───────── */
+document.addEventListener('DOMContentLoaded', () => {
+  $('tokenInput').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open')); });
+  if (token) enterAdmin();
+  loadData();
+});
 </script>
 </body>
 </html>
