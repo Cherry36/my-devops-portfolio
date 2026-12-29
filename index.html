@@ -11,66 +11,80 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 <style>
 :root{
-  --bg:#f6ecd9;--card:#fff7ed;--ink:#3b1d0e;--muted:#5b3a24;
+  --bg:#f6ecd9;--card:#fff7ed;--ink:#3b1d0e;--muted:#5b3a24;--line:#3b1d0e;
   --accent:#c2410c;--accent2:#facc15;--on-accent:#ffffff;--on-accent2:#3b1d0e;
   --font-head:'Fraunces',serif;--font-body:'DM Sans',sans-serif;
-  --radius:14px;--shadow:5px 5px 0 var(--ink);
+  --radius:14px;--bw:2px;
+  --sh-card:5px 5px 0 var(--line);--sh-card-hover:9px 9px 0 var(--line);
+  --sh-btn:4px 4px 0 var(--line);--sh-btn-hover:6px 6px 0 var(--line);
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;}
+body{background-color:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.6;overflow-x:hidden;}
+html[data-pattern="grid"] body{background-image:linear-gradient(color-mix(in srgb,var(--line) 22%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 22%,transparent) 1px,transparent 1px);background-size:28px 28px;}
+html[data-pattern="dots"] body{background-image:radial-gradient(color-mix(in srgb,var(--accent) 28%,transparent) 1px,transparent 1.5px);background-size:22px 22px;}
+html[data-pattern="stars"] body{background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.28) 1px,transparent 1.5px);background-size:90px 90px,53px 53px;background-position:0 0,27px 41px;}
 a{color:var(--accent);}
 img{max-width:100%;display:block;}
-::selection{background:var(--accent2);color:var(--ink);}
+::selection{background:var(--accent2);color:var(--on-accent2);}
 
 /* ── NAV ── */
-nav{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:2px solid var(--ink);}
+nav{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:var(--bw) solid var(--line);}
 .nav-inner{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
 .brand{display:flex;align-items:center;gap:10px;}
-.cl-mark{width:26px;height:26px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;letter-spacing:.5px;color:color-mix(in srgb,var(--ink) 45%,transparent);cursor:default;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;flex-shrink:0;}
+.cl-mark{width:26px;height:26px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-body);font-size:10px;font-weight:500;letter-spacing:.5px;color:color-mix(in srgb,var(--ink) 45%,transparent);cursor:default;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;flex-shrink:0;}
 .nav-logo{font-family:var(--font-head);font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none;}
-.nav-links{display:flex;gap:6px;list-style:none;flex-wrap:wrap;}
-.nav-links a{display:inline-block;padding:8px 12px;border-radius:8px;font-weight:700;font-size:.92rem;color:var(--ink);text-decoration:none;transition:background .2s;}
-.nav-links a:hover{background:color-mix(in srgb,var(--accent2) 55%,transparent);}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:4px;list-style:none;flex-wrap:wrap;}
+.nav-links a{display:inline-block;padding:8px 11px;border-radius:min(var(--radius),8px);font-weight:700;font-size:.92rem;color:var(--ink);text-decoration:none;transition:background .2s,color .2s;}
+.nav-links a:hover{background:var(--accent);color:var(--on-accent);}
 
 /* ── BUTTONS ── */
-.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:700;font-size:.95rem;padding:12px 22px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s;}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
-.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);}
-.btn-primary{background:var(--accent);color:var(--on-accent);}
-.btn-small{font-size:.8rem;padding:7px 12px;box-shadow:3px 3px 0 var(--ink);}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:700;font-size:.95rem;padding:12px 22px;border-radius:min(var(--radius),12px);border:var(--bw) solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer;box-shadow:var(--sh-btn);transition:transform .15s,box-shadow .15s;}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:var(--sh-btn-hover);}
+.btn:active{transform:translate(1px,1px);}
+.btn-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+html[data-shadow="hard"] .btn-primary{border-color:var(--line);}
+.btn-small{font-size:.8rem;padding:7px 12px;}
 .btn:disabled{opacity:.6;cursor:wait;}
 
+/* ── CARD ── */
+.card{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--radius);box-shadow:var(--sh-card);}
+.lift{transition:transform .2s,box-shadow .2s;}
+.lift:hover{transform:translate(-3px,-3px);box-shadow:var(--sh-card-hover);}
+
 /* ── HERO ── */
-#home{max-width:1120px;margin:0 auto;padding:64px 24px 48px;}
-.hero-inner{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;margin-bottom:22px;}
+#home{max-width:1120px;margin:0 auto;padding:60px 24px 40px;}
+.hero-inner{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:22px;}
 .badge .dot{width:9px;height:9px;border-radius:50%;background:#16a34a;animation:pulse 1.8s infinite;}
-.hero-name{font-family:var(--font-head);font-weight:800;font-size:clamp(2.8rem,7vw,4.8rem);line-height:1;letter-spacing:-1px;margin-bottom:14px;}
-.hero-title{font-family:var(--font-head);font-weight:600;font-size:clamp(1.15rem,2.6vw,1.5rem);color:var(--accent);margin-bottom:14px;}
-.hero-desc{font-size:1.05rem;color:var(--muted);max-width:560px;margin-bottom:30px;}
-.ctas{display:flex;gap:16px;flex-wrap:wrap;}
-.feat-card{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);padding:26px;box-shadow:8px 8px 0 var(--ink);}
-.feat-star{position:absolute;top:-30px;right:-22px;width:64px;height:64px;animation:spin 18s linear infinite;}
-.feat-label{font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;}
-.feat-name{font-family:var(--font-head);font-weight:800;font-size:1.6rem;line-height:1.15;margin:6px 0 10px;}
-.feat-desc{color:var(--muted);font-size:.95rem;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
-.feat-tags{font-weight:700;font-size:.85rem;}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:52px;}
-.stat{border:2px solid var(--ink);border-radius:12px;padding:16px 20px;background:var(--card);box-shadow:4px 4px 0 var(--ink);}
+.hero-name{font-family:var(--font-head);font-weight:800;font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.02;letter-spacing:-1px;margin-bottom:14px;overflow-wrap:anywhere;}
+.hero-title{font-family:var(--font-head);font-weight:600;font-size:clamp(1.1rem,2.5vw,1.45rem);color:var(--accent);margin-bottom:14px;}
+.hero-desc{font-size:1.05rem;color:var(--muted);max-width:580px;}
+.hero-box{position:relative;padding:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;}
+.photo-wrap{position:relative;width:132px;height:132px;flex-shrink:0;margin-bottom:4px;}
+.photo-wrap img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--line);background:var(--bg);}
+.photo-wrap::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px dashed var(--accent);animation:spin 24s linear infinite;}
+.box-label{font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;}
+.box-text{color:var(--muted);font-size:.97rem;}
+.box-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px;}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;}
+.stat{border:var(--bw) solid var(--line);border-radius:min(var(--radius),12px);padding:16px 20px;background:var(--card);box-shadow:var(--sh-btn);}
 .stat:nth-child(1){background:var(--accent);color:var(--on-accent);}
 .stat:nth-child(2){background:var(--accent2);color:var(--on-accent2);}
 .stat-num{font-family:var(--font-head);font-weight:800;font-size:2rem;line-height:1.1;}
 .stat-label{font-size:.9rem;font-weight:500;}
+.terminal-line{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-size:.85rem;color:var(--muted);margin-top:28px;display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap;text-align:center;}
+.terminal-line::before{content:'>';color:var(--accent);font-weight:700;}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--accent);animation:blink 1s steps(1) infinite;vertical-align:middle;}
 
 /* ── SECTIONS ── */
 section.block{max-width:1120px;margin:0 auto;padding:72px 24px;}
-.rule{max-width:1072px;margin:0 auto;border:none;border-top:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);}
+.rule{max-width:1072px;margin:0 auto;border:none;border-top:2px dashed color-mix(in srgb,var(--line) 40%,transparent);}
 .section-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:36px;}
 .section-tag{font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
 .section-title{font-family:var(--font-head);font-weight:800;font-size:clamp(2rem,5vw,2.8rem);line-height:1.1;}
 .section-sub{color:var(--muted);margin-top:6px;}
-.card{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);}
 
 /* Edit buttons: only in admin mode */
 .edit-btn{display:none !important;align-items:center;gap:6px;font-family:var(--font-body);font-weight:700;font-size:.8rem;padding:7px 14px;border-radius:8px;border:2px dashed var(--accent);background:transparent;color:var(--accent);cursor:pointer;}
@@ -81,7 +95,7 @@ body.admin-mode .edit-btn{display:inline-flex !important;}
 .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start;}
 .about-text p{color:var(--muted);font-size:1.02rem;margin-bottom:14px;}
 .info-card{padding:8px 22px;}
-.info-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 30%,transparent);}
+.info-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 40%,transparent);}
 .info-row:last-child{border-bottom:none;}
 .info-icon{width:20px;text-align:center;color:var(--accent);}
 .info-label{width:84px;flex-shrink:0;font-size:.82rem;font-weight:700;color:var(--muted);}
@@ -90,61 +104,39 @@ body.admin-mode .edit-btn{display:inline-flex !important;}
 
 /* ── SKILLS ── */
 .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;}
-.skill-card{padding:22px;transition:transform .2s,box-shadow .2s;}
-.skill-card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink);}
+.skill-card{padding:22px;}
 .skill-cat{font-family:var(--font-head);font-weight:800;font-size:1.15rem;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
 .skill-cat i{color:var(--accent);}
 .tags{display:flex;flex-wrap:wrap;gap:8px;}
-.tag{font-size:.82rem;font-weight:500;border:1.5px solid var(--ink);border-radius:999px;padding:3px 11px;background:var(--bg);}
+.tag{font-size:.82rem;font-weight:500;border:1.5px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:999px;padding:3px 11px;background:var(--bg);color:var(--ink);}
 
 /* ── PROJECTS ── */
 .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:26px;}
-.project-card{padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s;}
-.project-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink);}
+.project-card{padding:24px;display:flex;flex-direction:column;gap:12px;}
 .project-card.featured{grid-column:1/-1;}
-.proj-img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border:2px solid var(--ink);border-radius:10px;background:var(--bg);}
+.proj-img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border:var(--bw) solid var(--line);border-radius:min(var(--radius),10px);background:var(--bg);}
 .proj-head{display:flex;align-items:center;gap:12px;}
-.proj-icon{width:46px;height:46px;flex-shrink:0;border:2px solid var(--ink);border-radius:12px;background:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+.proj-icon{width:46px;height:46px;flex-shrink:0;border:var(--bw) solid var(--line);border-radius:min(var(--radius),12px);background:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
 .proj-name{font-family:var(--font-head);font-weight:800;font-size:1.25rem;line-height:1.2;}
 .proj-badge{display:inline-block;margin-top:4px;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 8px;}
 .proj-desc{color:var(--muted);font-size:.96rem;}
 .proj-link{align-self:flex-start;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
 .proj-link:hover{text-decoration:underline;}
-.proj-actions{display:none !important;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);}
+.proj-actions{display:none !important;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:2px dashed color-mix(in srgb,var(--line) 40%,transparent);}
 body.admin-mode .proj-actions{display:flex !important;}
-.danger{color:#b91c1c;}
-
-/* ── RESUME ── */
-.resume-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:start;}
-.resume-card{padding:26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
-.photo-wrap{position:relative;width:150px;height:150px;flex-shrink:0;}
-.photo-wrap img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--ink);background:var(--bg);}
-.photo-wrap::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px dashed var(--accent);animation:spin 24s linear infinite;}
-.resume-info{flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px;}
-.resume-info h3{font-family:var(--font-head);font-weight:800;font-size:1.6rem;line-height:1.15;}
-.resume-info .rt{color:var(--accent);font-weight:700;}
-.resume-info .rm{color:var(--muted);font-size:.95rem;}
-.resume-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
-.training-card{padding:26px;}
-.training-card .tl{font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;}
-.training-card h3{font-family:var(--font-head);font-weight:800;font-size:1.35rem;line-height:1.2;margin:6px 0 4px;}
-.training-card .org{font-weight:700;}
-.training-card .dates{color:var(--muted);font-size:.9rem;margin-bottom:12px;}
-.training-card ul{padding-left:20px;color:var(--muted);margin-bottom:16px;}
-.training-card li{margin-bottom:6px;}
+.danger{color:#dc2626;}
 
 /* ── CONTACT ── */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;}
-.contact-item{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:16px;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s;}
-.contact-item:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink);}
-.contact-icon{width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.contact-item{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:16px;text-decoration:none;color:var(--ink);}
+.contact-icon{width:44px;height:44px;border-radius:min(var(--radius),12px);border:var(--bw) solid var(--line);background:var(--accent2);color:var(--on-accent2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
 .contact-label{font-size:.8rem;font-weight:700;color:var(--muted);}
 .contact-val{font-weight:700;overflow-wrap:anywhere;}
 .contact-form{padding:26px;}
 .contact-form h3{font-family:var(--font-head);font-weight:800;font-size:1.4rem;margin-bottom:16px;}
 .form-group{margin-bottom:14px;}
 .form-group label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px;}
-.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;color:var(--ink);font-family:var(--font-body);font-size:.95rem;outline:none;}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--bg);border:var(--bw) solid var(--line);border-radius:min(var(--radius),10px);padding:10px 12px;color:var(--ink);font-family:var(--font-body);font-size:.95rem;outline:none;}
 .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent);}
 .form-group textarea{resize:vertical;min-height:90px;}
 .form-group input[type=color]{height:44px;padding:4px;cursor:pointer;}
@@ -152,37 +144,42 @@ body.admin-mode .proj-actions{display:flex !important;}
 .form-row .form-group{flex:1;min-width:140px;}
 .hint{font-size:.8rem;color:var(--muted);}
 
-footer{text-align:center;padding:30px 20px;border-top:2px solid var(--ink);font-weight:500;color:var(--muted);}
+footer{text-align:center;padding:30px 20px;border-top:var(--bw) solid var(--line);font-weight:500;color:var(--muted);}
 footer b{color:var(--ink);}
 
 /* ── MODALS ── */
-.modal-overlay{position:fixed;inset:0;background:rgba(20,10,5,.6);display:flex;align-items:center;justify-content:center;z-index:2000;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s;}
+.modal-overlay{position:fixed;inset:0;background:rgba(10,8,6,.62);display:flex;align-items:center;justify-content:center;z-index:2000;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s;}
 .modal-overlay.open{opacity:1;pointer-events:all;}
-.modal{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:8px 8px 0 var(--ink);width:100%;max-width:680px;max-height:90vh;overflow-y:auto;padding:30px;position:relative;}
-.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;}
+.modal{background:var(--card);color:var(--ink);border:var(--bw) solid var(--line);border-radius:16px;box-shadow:var(--sh-card);width:100%;max-width:680px;max-height:90vh;overflow-y:auto;padding:30px;position:relative;}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:var(--bw) solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;}
 .modal-title{font-family:var(--font-head);font-weight:800;font-size:1.6rem;margin-bottom:4px;padding-right:40px;}
 .modal-sub{color:var(--muted);font-size:.9rem;margin-bottom:20px;}
 .modal-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;}
-.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
-.swatch{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;padding:6px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;}
-.swatch span{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.3);}
+.templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:20px;}
+.tpl{display:flex;align-items:center;gap:8px;text-align:left;font-family:var(--font-body);font-size:.8rem;font-weight:700;padding:8px 10px;border:1.5px solid color-mix(in srgb,var(--line) 60%,transparent);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;}
+.tpl:hover,.tpl.on{border-color:var(--accent);outline:2px solid var(--accent);}
+.tpl-sw{display:flex;flex-shrink:0;}
+.tpl-sw span{width:14px;height:14px;border-radius:50%;border:1px solid rgba(128,128,128,.6);margin-left:-4px;}
+.tpl-sw span:first-child{margin-left:0;}
+.fm-h{font-family:var(--font-head);font-weight:800;font-size:1.05rem;margin:6px 0 10px;}
 
 /* ── ADMIN BAR ── */
-.admin-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:999;display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 12px;font-size:.8rem;font-weight:700;}
+.admin-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:999;display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 24px);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 12px;font-size:.8rem;font-weight:700;}
 body.admin-mode .admin-bar{display:flex;}
 .admin-bar button,.admin-bar label{font-family:var(--font-body);font-weight:700;font-size:.78rem;border:1.5px solid var(--bg);background:transparent;color:var(--bg);border-radius:999px;padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
 .admin-bar button:hover,.admin-bar label:hover{background:var(--bg);color:var(--ink);}
-body.admin-mode footer{padding-bottom:110px;}
+body.admin-mode footer{padding-bottom:120px;}
 
-.toast{position:fixed;top:76px;right:16px;z-index:3000;background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:12px 16px;font-weight:700;font-size:.88rem;max-width:320px;transform:translateX(calc(100% + 40px));visibility:hidden;transition:transform .3s,visibility .3s;}
+.toast{position:fixed;top:76px;right:16px;z-index:3000;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;box-shadow:var(--sh-btn);padding:12px 16px;font-weight:700;font-size:.88rem;max-width:320px;transform:translateX(calc(100% + 40px));visibility:hidden;transition:transform .3s,visibility .3s;}
 .toast.show{transform:translateX(0);visibility:visible;}
-.toast.success{border-color:#15803d;color:#15803d;}
-.toast.error{border-color:#b91c1c;color:#b91c1c;}
+.toast.success{border-color:#16a34a;}
+.toast.error{border-color:#dc2626;}
 #progress-bar{position:fixed;top:0;left:0;right:0;height:4px;z-index:9999;background:var(--accent);transform-origin:left;animation:load 1.2s ease-in-out infinite;display:none;}
 #progress-bar.visible{display:block;}
 
 /* ── ANIMATION ── */
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes load{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 @keyframes bounceIn{0%{opacity:0;transform:translateY(-26px)}60%{opacity:1;transform:translateY(6px)}100%{transform:translateY(0)}}
@@ -198,16 +195,15 @@ html.js .reveal.in{opacity:1;transform:none;}
 
 /* ── RESPONSIVE ── */
 @media(max-width:860px){
-  .hero-inner,.about-grid,.resume-grid,.contact-grid{grid-template-columns:1fr;}
-  .feat-star{right:-6px;}
-  #home{padding-top:40px;}
+  .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr;}
+  #home{padding-top:36px;}
   section.block{padding:56px 20px;}
 }
 @media(max-width:560px){
   .stats{grid-template-columns:1fr;}
+  .nav-inner{padding:10px 16px;}
   .nav-links a{padding:6px 8px;font-size:.85rem;}
-  .resume-card{justify-content:center;text-align:center;}
-  .resume-btns{justify-content:center;}
+  .hero-box{padding:22px 18px;}
 }
 </style>
 <script>document.documentElement.classList.add('js');</script>
@@ -221,14 +217,15 @@ html.js .reveal.in{opacity:1;transform:none;}
   <div class="nav-inner">
     <div class="brand">
       <span class="cl-mark" id="clMark" aria-hidden="true">CL</span>
-      <a class="nav-logo" href="#home">CTG.dev</a>
+      <a class="nav-logo" href="#home">CTG<span>.dev</span></a>
     </div>
     <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#resume">Resume</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
     </ul>
   </div>
 </nav>
@@ -241,21 +238,20 @@ html.js .reveal.in{opacity:1;transform:none;}
       <h1 class="hero-name bounce d1" id="hero-name">Charan Teja Gadde</h1>
       <p class="hero-title bounce d2" id="hero-title"></p>
       <p class="hero-desc bounce d2" id="hero-desc"></p>
-      <div class="ctas bounce d3">
-        <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket"></i>View Projects</a>
-        <a href="#resume" class="btn"><i class="fas fa-file-lines"></i>My Resume</a>
+    </div>
+    <div class="card hero-box bounce d2">
+      <div class="photo-wrap" id="photoWrap" hidden><img id="hero-photo" alt="Photo of Charan Teja Gadde" width="132" height="132"/></div>
+      <div class="box-label">About me</div>
+      <p class="box-text" id="box-about"></p>
+      <div class="box-btns">
+        <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket" aria-hidden="true"></i>View Projects</a>
+        <a href="resume.pdf" target="_blank" rel="noopener" class="btn"><i class="fas fa-file-lines" aria-hidden="true"></i>My Resume</a>
       </div>
     </div>
-    <div class="feat-card bounce d2" id="hero-feature">
-      <svg class="feat-star" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" style="fill:var(--accent2);stroke:var(--ink)" stroke-width="2.5"/><path d="M32 12v40M12 32h40M18 18l28 28M46 18L18 46" style="stroke:var(--ink)" stroke-width="2.5"/></svg>
-      <div class="feat-label">Featured project</div>
-      <div class="feat-name" id="feat-name"></div>
-      <p class="feat-desc" id="feat-desc"></p>
-      <div class="feat-tags" id="feat-tags"></div>
-    </div>
   </div>
-  <div class="stats" id="hero-stats"></div>
-  <div style="margin-top:22px;"><button class="edit-btn" onclick="openEditProfile()"><i class="fas fa-pen"></i> Edit profile, about &amp; links</button></div>
+  <div class="stats bounce d3" id="hero-stats"></div>
+  <div class="terminal-line"><span id="hero-terminal"></span><span class="cursor"></span></div>
+  <div style="margin-top:22px;text-align:center;"><button class="edit-btn" onclick="openEditProfile()"><i class="fas fa-pen"></i> Edit profile, about &amp; links</button></div>
 </header>
 <hr class="rule"/>
 
@@ -263,7 +259,7 @@ html.js .reveal.in{opacity:1;transform:none;}
 <section class="block reveal" id="about">
   <div class="section-header">
     <div>
-      <div class="section-tag">01 · About</div>
+      <div class="section-tag">01 // about</div>
       <h2 class="section-title">About Me</h2>
       <p class="section-sub">Who I am and what I am working on.</p>
     </div>
@@ -280,7 +276,7 @@ html.js .reveal.in{opacity:1;transform:none;}
 <section class="block reveal" id="skills">
   <div class="section-header">
     <div>
-      <div class="section-tag">02 · Skills</div>
+      <div class="section-tag">02 // skills</div>
       <h2 class="section-title">Tech Stack</h2>
       <p class="section-sub">Tools I have used in my training and projects.</p>
     </div>
@@ -294,7 +290,7 @@ html.js .reveal.in{opacity:1;transform:none;}
 <section class="block reveal" id="projects">
   <div class="section-header">
     <div>
-      <div class="section-tag">03 · Projects</div>
+      <div class="section-tag">03 // projects</div>
       <h2 class="section-title">DevOps Projects</h2>
       <p class="section-sub">My own project and the projects from my AWS DevOps training.</p>
     </div>
@@ -304,40 +300,11 @@ html.js .reveal.in{opacity:1;transform:none;}
 </section>
 <hr class="rule"/>
 
-<!-- ══════════ RESUME ══════════ -->
-<section class="block reveal" id="resume">
-  <div class="section-header">
-    <div>
-      <div class="section-tag">04 · Resume</div>
-      <h2 class="section-title">My Resume</h2>
-      <p class="section-sub">Training, internship and my resume PDF.</p>
-    </div>
-    <button class="edit-btn" onclick="openEditTraining()"><i class="fas fa-pen"></i> Edit Training</button>
-  </div>
-  <div class="resume-grid">
-    <div class="card resume-card">
-      <div class="photo-wrap" id="photoWrap" hidden><img id="resume-photo" alt="Photo of Charan Teja Gadde" width="150" height="150"/></div>
-      <div class="resume-info">
-        <h3 id="r-name"></h3>
-        <div class="rt" id="r-title"></div>
-        <div class="rm" id="r-edu"></div>
-        <div class="rm" id="r-loc"></div>
-        <div class="resume-btns">
-          <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener"><i class="fas fa-eye"></i>View Resume</a>
-          <a class="btn" href="resume.pdf" download="Charan-Teja-Gadde-Resume.pdf"><i class="fas fa-download"></i>Download</a>
-        </div>
-      </div>
-    </div>
-    <div class="card training-card" id="training-card"></div>
-  </div>
-</section>
-<hr class="rule"/>
-
 <!-- ══════════ CONTACT ══════════ -->
 <section class="block reveal" id="contact">
   <div class="section-header">
     <div>
-      <div class="section-tag">05 · Contact</div>
+      <div class="section-tag">04 // contact</div>
       <h2 class="section-title">Get In Touch</h2>
       <p class="section-sub">Have an opportunity or a question? I'd be happy to hear from you.</p>
     </div>
@@ -349,7 +316,7 @@ html.js .reveal.in{opacity:1;transform:none;}
       <h3>Send a Message</h3>
       <div class="form-group"><label for="cf-name">Your name</label><input type="text" id="cf-name" placeholder="Your name"/></div>
       <div class="form-group"><label for="cf-msg">Message</label><textarea id="cf-msg" placeholder="I'd like to discuss an opportunity..."></textarea></div>
-      <button class="btn btn-primary" onclick="sendMail()" style="width:100%;justify-content:center;"><i class="fas fa-paper-plane"></i>Send Message</button>
+      <button class="btn btn-primary" onclick="sendMail()" style="width:100%;justify-content:center;"><i class="fas fa-paper-plane" aria-hidden="true"></i>Send Message</button>
       <p class="hint" style="margin-top:10px;">Opens your email app with the message filled in.</p>
     </div>
   </div>
@@ -405,12 +372,13 @@ html.js .reveal.in{opacity:1;transform:none;}
     </div>
     <div class="form-group"><label for="p-badge">Badge (top of page)</label><input id="p-badge"/></div>
     <div class="form-group"><label for="p-desc">Short intro</label><textarea id="p-desc"></textarea></div>
+    <div class="form-group"><label for="p-terminal">Terminal line</label><input id="p-terminal"/></div>
     <div class="form-row">
       <div class="form-group"><label for="p-s0n">Number 1</label><input id="p-s0n"/><input id="p-s0l" aria-label="Number 1 label" style="margin-top:6px;"/></div>
       <div class="form-group"><label for="p-s1n">Number 2</label><input id="p-s1n"/><input id="p-s1l" aria-label="Number 2 label" style="margin-top:6px;"/></div>
       <div class="form-group"><label for="p-s2n">Number 3</label><input id="p-s2n"/><input id="p-s2l" aria-label="Number 3 label" style="margin-top:6px;"/></div>
     </div>
-    <div class="form-group"><label for="p-about">About me (leave an empty line between paragraphs)</label><textarea id="p-about" style="min-height:180px;"></textarea></div>
+    <div class="form-group"><label for="p-about">About me (leave an empty line between paragraphs; the first one also shows in the top box)</label><textarea id="p-about" style="min-height:180px;"></textarea></div>
     <div class="form-row">
       <div class="form-group"><label for="p-location">Location</label><input id="p-location"/></div>
       <div class="form-group"><label for="p-education">Education</label><input id="p-education"/></div>
@@ -467,7 +435,7 @@ html.js .reveal.in{opacity:1;transform:none;}
       <p class="hint" id="proj-image-now" style="margin-top:6px;"></p>
       <label style="display:flex;align-items:center;gap:8px;margin-top:6px;"><input type="checkbox" id="proj-image-remove" style="width:auto;"/> Remove the current picture</label>
     </div>
-    <div class="form-group"><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="proj-featured" style="width:auto;"/> Show as big featured card (also shown at the top of the page)</label></div>
+    <div class="form-group"><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="proj-featured" style="width:auto;"/> Show as big card (full width)</label></div>
     <div class="modal-actions">
       <button class="btn btn-primary" onclick="saveProject()" id="projSaveBtn"><i class="fas fa-save"></i>Save</button>
       <button class="btn" onclick="closeModal('projectModal')">Cancel</button>
@@ -475,53 +443,38 @@ html.js .reveal.in{opacity:1;transform:none;}
   </div>
 </div>
 
-<!-- ══════════ EDIT TRAINING ══════════ -->
-<div class="modal-overlay" id="trainingModal">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="trTitle">
-    <button class="modal-close" onclick="closeModal('trainingModal')" aria-label="Close"><i class="fas fa-times"></i></button>
-    <div class="modal-title" id="trTitle">Edit Training</div>
-    <div class="modal-sub">Shown in the Resume section</div>
-    <div class="form-group"><label for="t-title">Title</label><input id="t-title"/></div>
-    <div class="form-row">
-      <div class="form-group"><label for="t-org">Organisation</label><input id="t-org"/></div>
-      <div class="form-group"><label for="t-dates">Dates</label><input id="t-dates"/></div>
-    </div>
-    <div class="form-group"><label for="t-points">Points (one per line)</label><textarea id="t-points" style="min-height:120px;"></textarea></div>
-    <div class="form-group">
-      <label for="t-cert">Certificate picture (optional, JPG/PNG, max 2 MB)</label>
-      <input type="file" id="t-cert" accept="image/jpeg,image/png,image/webp"/>
-      <p class="hint" id="t-cert-now" style="margin-top:6px;"></p>
-      <label style="display:flex;align-items:center;gap:8px;margin-top:6px;"><input type="checkbox" id="t-cert-remove" style="width:auto;"/> Remove the current certificate</label>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-primary" onclick="saveTraining()" id="trSaveBtn"><i class="fas fa-save"></i>Save</button>
-      <button class="btn" onclick="closeModal('trainingModal')">Cancel</button>
-    </div>
-  </div>
-</div>
-
 <!-- ══════════ EDIT FORMAT ══════════ -->
 <div class="modal-overlay" id="formatModal">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+  <div class="modal" style="max-width:760px;" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
     <button class="modal-close" onclick="cancelFormat()" aria-label="Close"><i class="fas fa-times"></i></button>
     <div class="modal-title" id="fmTitle">Edit Format</div>
-    <div class="modal-sub">Colors, fonts and photo. You see the change at once; press Save to keep it.</div>
-    <div class="swatches" id="presetList"></div>
+    <div class="modal-sub">Pick one of the 16 templates, or change colors and fonts yourself. You see the change at once; press Save to keep it.</div>
+    <div class="fm-h">Templates</div>
+    <div class="templates" id="tplList"></div>
+    <div class="fm-h">Colors</div>
     <div class="form-row">
       <div class="form-group"><label for="f-bg">Background</label><input type="color" id="f-bg"/></div>
       <div class="form-group"><label for="f-card">Cards</label><input type="color" id="f-card"/></div>
-      <div class="form-group"><label for="f-ink">Text &amp; borders</label><input type="color" id="f-ink"/></div>
+      <div class="form-group"><label for="f-ink">Text</label><input type="color" id="f-ink"/></div>
+      <div class="form-group"><label for="f-muted">Soft text</label><input type="color" id="f-muted"/></div>
     </div>
     <div class="form-row">
-      <div class="form-group"><label for="f-muted">Soft text</label><input type="color" id="f-muted"/></div>
+      <div class="form-group"><label for="f-line">Borders</label><input type="color" id="f-line"/></div>
       <div class="form-group"><label for="f-accent">Main color</label><input type="color" id="f-accent"/></div>
       <div class="form-group"><label for="f-accent2">Second color</label><input type="color" id="f-accent2"/></div>
     </div>
+    <div class="fm-h">Fonts and shape</div>
     <div class="form-row">
       <div class="form-group"><label for="f-head">Heading font</label><select id="f-head"></select></div>
       <div class="form-group"><label for="f-body">Text font</label><select id="f-body"></select></div>
     </div>
-    <div class="form-group"><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="f-photo" style="width:auto;"/> Show my photo in the Resume section</label></div>
+    <div class="form-row">
+      <div class="form-group"><label for="f-radius">Corners</label><select id="f-radius"><option value="0">Square</option><option value="6">Small</option><option value="14">Round</option><option value="20">Extra round</option></select></div>
+      <div class="form-group"><label for="f-shadow">Shadow</label><select id="f-shadow"><option value="hard">Hard (retro)</option><option value="soft">Soft</option><option value="glow">Glow</option><option value="none">None</option></select></div>
+      <div class="form-group"><label for="f-bw">Border</label><select id="f-bw"><option value="1">Thin</option><option value="2">Medium</option><option value="3">Thick</option></select></div>
+      <div class="form-group"><label for="f-pattern">Background pattern</label><select id="f-pattern"><option value="none">None</option><option value="grid">Grid</option><option value="dots">Dots</option><option value="stars">Stars</option></select></div>
+    </div>
+    <div class="form-group"><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="f-photo" style="width:auto;"/> Show my photo in the top box</label></div>
     <div class="modal-actions">
       <button class="btn btn-primary" onclick="saveFormat()"><i class="fas fa-save"></i>Save</button>
       <button class="btn" onclick="cancelFormat()">Cancel</button>
@@ -537,26 +490,53 @@ const REPO = { owner: 'Cherry36', name: 'my-devops-portfolio', branch: 'main' };
 const API = 'https://api.github.com';
 const MAX_IMG = 2 * 1024 * 1024;
 
-const DEFAULT_THEME = { bg: '#f6ecd9', card: '#fff7ed', ink: '#3b1d0e', muted: '#5b3a24', accent: '#c2410c', accent2: '#facc15', headFont: 'Fraunces', bodyFont: 'DM Sans', showPhoto: true };
-const PRESETS = [
-  { name: 'Warm Retro', t: DEFAULT_THEME },
-  { name: 'Mint', t: { bg: '#ecfdf5', card: '#ffffff', ink: '#134e4a', muted: '#115e59', accent: '#0f766e', accent2: '#99f6e4', headFont: 'Nunito', bodyFont: 'Nunito' } },
-  { name: 'Navy', t: { bg: '#f3f5f8', card: '#ffffff', ink: '#0b1f3a', muted: '#3d4b63', accent: '#1d4ed8', accent2: '#d4b44a', headFont: 'Lora', bodyFont: 'Inter' } },
-  { name: 'Night', t: { bg: '#111827', card: '#1f2937', ink: '#f9fafb', muted: '#d1d5db', accent: '#f59e0b', accent2: '#38bdf8', headFont: 'Space Grotesk', bodyFont: 'Inter' } }
-];
 const FONTS = {
   'Fraunces': ['Fraunces:opsz,wght@9..144,600;9..144,800', 'serif'],
-  'Playfair Display': ['Playfair+Display:wght@600;800', 'serif'],
-  'Lora': ['Lora:wght@500;700', 'serif'],
-  'DM Serif Display': ['DM+Serif+Display', 'serif'],
-  'Poppins': ['Poppins:wght@400;600;700', 'sans-serif'],
-  'Space Grotesk': ['Space+Grotesk:wght@400;500;700', 'sans-serif'],
   'DM Sans': ['DM+Sans:wght@400;500;700', 'sans-serif'],
-  'Inter': ['Inter:wght@400;500;700', 'sans-serif'],
+  'JetBrains Mono': ['JetBrains+Mono:wght@400;700', 'monospace'],
+  'Plus Jakarta Sans': ['Plus+Jakarta+Sans:wght@400;600;800', 'sans-serif'],
+  'Orbitron': ['Orbitron:wght@600;800', 'sans-serif'],
+  'Space Grotesk': ['Space+Grotesk:wght@400;500;700', 'sans-serif'],
+  'Archivo': ['Archivo:wght@400;600;800', 'sans-serif'],
+  'Archivo Black': ['Archivo+Black', 'sans-serif'],
+  'Poppins': ['Poppins:wght@400;600;700', 'sans-serif'],
+  'IBM Plex Sans': ['IBM+Plex+Sans:wght@400;600;700', 'sans-serif'],
+  'IBM Plex Mono': ['IBM+Plex+Mono:wght@400;600', 'monospace'],
+  'Sora': ['Sora:wght@400;600;800', 'sans-serif'],
+  'Space Mono': ['Space+Mono:wght@400;700', 'monospace'],
   'Nunito': ['Nunito:wght@400;700;900', 'sans-serif'],
-  'JetBrains Mono': ['JetBrains+Mono:wght@400;700', 'monospace']
+  'Source Serif 4': ['Source+Serif+4:opsz,wght@8..60,600;8..60,700', 'serif'],
+  'Rajdhani': ['Rajdhani:wght@500;700', 'sans-serif'],
+  'Share Tech Mono': ['Share+Tech+Mono', 'monospace'],
+  'Inter': ['Inter:wght@400;500;700', 'sans-serif'],
+  'Chakra Petch': ['Chakra+Petch:wght@400;600;700', 'sans-serif'],
+  'Cormorant Garamond': ['Cormorant+Garamond:wght@500;700', 'serif'],
+  'Manrope': ['Manrope:wght@400;600;700', 'sans-serif'],
+  'Playfair Display': ['Playfair+Display:wght@600;800', 'serif'],
+  'Lora': ['Lora:wght@500;700', 'serif']
 };
-const COLOR_KEYS = ['bg', 'card', 'ink', 'muted', 'accent', 'accent2'];
+const COLOR_KEYS = ['bg', 'card', 'ink', 'muted', 'line', 'accent', 'accent2'];
+const T = (name, bg, card, ink, muted, line, accent, accent2, headFont, bodyFont, radius, shadow, bw, pattern) =>
+  ({ name, t: { bg, card, ink, muted, line, accent, accent2, headFont, bodyFont, radius, shadow, bw, pattern } });
+const TEMPLATES = [
+  T('1 · Terminal Dark', '#0d1117', '#161b22', '#f0f6fc', '#9ba5b0', '#30363d', '#3fb950', '#d29922', 'JetBrains Mono', 'JetBrains Mono', 8, 'none', 1, 'none'),
+  T('2 · Cloud Blue', '#ffffff', '#f8fafc', '#0f172a', '#475569', '#e2e8f0', '#2563eb', '#dbeafe', 'Plus Jakarta Sans', 'Plus Jakarta Sans', 14, 'soft', 1, 'none'),
+  T('3 · Neon Cyber', '#0a0a12', '#10101c', '#ecfeff', '#cbd5e1', '#1f3b4d', '#22d3ee', '#f472b6', 'Orbitron', 'Space Grotesk', 6, 'glow', 1, 'none'),
+  T('4 · Swiss Minimal', '#f5f5f0', '#ffffff', '#111111', '#444444', '#111111', '#dc2626', '#e7e5e0', 'Archivo', 'Archivo', 0, 'none', 1, 'none'),
+  T('5 · Glass Indigo', '#1e1b4b', '#2a2668', '#f5f3ff', '#ddd6fe', '#4c4691', '#8b5cf6', '#38bdf8', 'Poppins', 'Poppins', 20, 'soft', 1, 'none'),
+  T('6 · Warm Retro', '#f6ecd9', '#fff7ed', '#3b1d0e', '#5b3a24', '#3b1d0e', '#c2410c', '#facc15', 'Fraunces', 'DM Sans', 14, 'hard', 2, 'none'),
+  T('7 · Blueprint', '#0b3a82', '#0e4597', '#ffffff', '#e0f2fe', '#bae6fd', '#ffffff', '#bae6fd', 'IBM Plex Mono', 'IBM Plex Sans', 0, 'none', 2, 'grid'),
+  T('8 · Slate & Amber', '#111827', '#1f2937', '#f9fafb', '#d1d5db', '#374151', '#f59e0b', '#fbbf24', 'Sora', 'Sora', 14, 'none', 1, 'none'),
+  T('9 · Bold Brutalist', '#facc15', '#ffffff', '#000000', '#1f1f1f', '#000000', '#000000', '#ffffff', 'Archivo Black', 'Space Mono', 0, 'hard', 3, 'none'),
+  T('10 · Soft Mint', '#ecfdf5', '#ffffff', '#134e4a', '#115e59', '#a7f3d0', '#0f766e', '#ccfbf1', 'Nunito', 'Nunito', 20, 'soft', 1, 'none'),
+  T('11 · Corporate Navy', '#ffffff', '#f3f5f8', '#0b1f3a', '#3d4b63', '#d7dde6', '#0b1f3a', '#d4b44a', 'Source Serif 4', 'IBM Plex Sans', 6, 'none', 1, 'none'),
+  T('12 · Holo HUD', '#05070d', '#0a1220', '#e0f2fe', '#bae6fd', '#1e3a5f', '#38bdf8', '#4ade80', 'Rajdhani', 'Share Tech Mono', 0, 'glow', 1, 'dots'),
+  T('13 · Enterprise Light', '#ffffff', '#f4f4f4', '#161616', '#525252', '#e0e0e0', '#0f62fe', '#e5f0ff', 'Inter', 'Inter', 0, 'none', 1, 'none'),
+  T('14 · Deep Space', '#030712', '#0f172a', '#f8fafc', '#cbd5e1', '#334155', '#a78bfa', '#2dd4bf', 'Space Grotesk', 'Space Grotesk', 20, 'glow', 1, 'stars'),
+  T('15 · Mission Control', '#0b1120', '#0f172a', '#e2e8f0', '#a3b1c6', '#1e293b', '#2563eb', '#22c55e', 'Chakra Petch', 'Chakra Petch', 6, 'none', 1, 'none'),
+  T('16 · Black & Gold', '#0c0a09', '#1c1917', '#f5f5f4', '#d6d3d1', '#57472a', '#e5c76b', '#e5c76b', 'Cormorant Garamond', 'Manrope', 2, 'none', 1, 'none')
+];
+const DEFAULT_THEME = Object.assign({ showPhoto: true }, TEMPLATES[5].t);
 
 let data = null;
 let token = sessionStorage.getItem('gh_token') || '';
@@ -594,8 +574,13 @@ function cleanTheme(t) {
   const out = Object.assign({}, DEFAULT_THEME);
   t = t || {};
   COLOR_KEYS.forEach(k => { if (/^#[0-9a-f]{6}$/i.test(t[k] || '')) out[k] = t[k]; });
+  if (!/^#[0-9a-f]{6}$/i.test(t.line || '') && /^#[0-9a-f]{6}$/i.test(t.ink || '')) out.line = t.ink;
   if (FONTS[t.headFont]) out.headFont = t.headFont;
   if (FONTS[t.bodyFont]) out.bodyFont = t.bodyFont;
+  const r = parseInt(t.radius, 10); if (r >= 0 && r <= 24) out.radius = r;
+  if (['hard', 'soft', 'glow', 'none'].indexOf(t.shadow) >= 0) out.shadow = t.shadow;
+  const b = parseInt(t.bw, 10); if (b >= 1 && b <= 3) out.bw = b;
+  if (['none', 'grid', 'dots', 'stars'].indexOf(t.pattern) >= 0) out.pattern = t.pattern;
   if (typeof t.showPhoto === 'boolean') out.showPhoto = t.showPhoto;
   return out;
 }
@@ -603,19 +588,34 @@ function textOn(hex) {
   const n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
   const lum = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
   const L = 0.2126 * lum(r) + 0.7152 * lum(g) + 0.0722 * lum(b);
-  return L > 0.42 ? '#1a1a1a' : '#ffffff';
+  /* pick whichever text color has the better contrast */
+  return (L + 0.05) / 0.05 >= 1.05 / (L + 0.05) ? '#111111' : '#ffffff';
 }
+const SHADOWS = {
+  hard: ['5px 5px 0 var(--line)', '9px 9px 0 var(--line)', '4px 4px 0 var(--line)', '6px 6px 0 var(--line)'],
+  soft: ['0 10px 30px rgba(0,0,0,.12)', '0 16px 40px rgba(0,0,0,.18)', '0 4px 14px rgba(0,0,0,.12)', '0 8px 22px rgba(0,0,0,.18)'],
+  glow: ['0 0 26px color-mix(in srgb,var(--accent) 22%,transparent)', '0 0 36px color-mix(in srgb,var(--accent) 40%,transparent)', '0 0 14px color-mix(in srgb,var(--accent) 35%,transparent)', '0 0 22px color-mix(in srgb,var(--accent) 55%,transparent)'],
+  none: ['none', '0 0 0 1px var(--accent)', 'none', 'none']
+};
 function applyTheme(t) {
   t = cleanTheme(t);
-  const s = document.documentElement.style;
+  const root = document.documentElement, s = root.style;
   COLOR_KEYS.forEach(k => s.setProperty('--' + k, t[k]));
   s.setProperty('--on-accent', textOn(t.accent));
   s.setProperty('--on-accent2', textOn(t.accent2));
   s.setProperty('--font-head', "'" + t.headFont + "'," + FONTS[t.headFont][1]);
   s.setProperty('--font-body', "'" + t.bodyFont + "'," + FONTS[t.bodyFont][1]);
-  const fams = [t.headFont, t.bodyFont].filter((f, i, a) => a.indexOf(f) === i).map(f => 'family=' + FONTS[f][0]).join('&');
+  s.setProperty('--radius', t.radius + 'px');
+  s.setProperty('--bw', t.bw + 'px');
+  const sh = SHADOWS[t.shadow];
+  ['--sh-card', '--sh-card-hover', '--sh-btn', '--sh-btn-hover'].forEach((k, i) => s.setProperty(k, sh[i]));
+  root.setAttribute('data-shadow', t.shadow);
+  root.setAttribute('data-pattern', t.pattern);
+  const fams = [t.headFont, t.bodyFont, 'JetBrains Mono'].filter((f, i, a) => a.indexOf(f) === i).map(f => 'family=' + FONTS[f][0]).join('&');
   const href = 'https://fonts.googleapis.com/css2?' + fams + '&display=swap';
   if ($('fontLink').href !== href) $('fontLink').href = href;
+  const meta = document.querySelector('meta[name=theme-color]') || document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'theme-color' }));
+  meta.content = t.bg;
   renderPhoto(t);
 }
 
@@ -639,18 +639,13 @@ function renderAll() {
   $('hero-name').textContent = data.name || '';
   $('hero-title').textContent = h.title || '';
   $('hero-desc').textContent = h.desc || '';
+  $('hero-terminal').textContent = h.terminal || '';
+  $('box-about').textContent = (a.paragraphs || [])[0] || '';
   $('hero-stats').innerHTML = (data.stats || []).map(s =>
     '<div class="stat"><div class="stat-num">' + esc(s.num) + '</div><div class="stat-label">' + esc(s.label) + '</div></div>'
   ).join('');
   $('footer-name').textContent = data.name;
-
-  const feat = (data.projects || []).find(p => p.featured) || (data.projects || [])[0];
-  $('hero-feature').hidden = !feat;
-  if (feat) {
-    $('feat-name').textContent = String(feat.name || '').split(' – ')[0];
-    $('feat-desc').textContent = feat.desc || '';
-    $('feat-tags').textContent = (feat.tags || []).slice(0, 4).join(' · ');
-  }
+  renderPhoto();
 
   $('about-text').innerHTML = (a.paragraphs || []).map(p => '<p>' + esc(p) + '</p>').join('');
   const row = (icon, label, val) =>
@@ -662,15 +657,14 @@ function renderAll() {
     row('fab fa-linkedin', 'LinkedIn', '<a href="' + esc(safeUrl(l.linkedin)) + '" target="_blank" rel="noopener">' + esc(shortLink(l.linkedin).replace('linkedin.com/in/', '')) + '</a>') +
     row('fab fa-github', 'GitHub', '<a href="' + esc(safeUrl(l.github)) + '" target="_blank" rel="noopener">' + esc(shortLink(l.github).replace('github.com/', '')) + '</a>') +
     row('fas fa-graduation-cap', 'Education', esc(a.education)) +
-    row('fas fa-circle-check', 'Status', '<b style="color:#15803d">' + esc(a.status) + '</b>');
+    row('fas fa-circle-check', 'Status', '<b style="color:var(--accent)">' + esc(a.status) + '</b>');
 
   $('skills-grid').innerHTML = (data.skills || []).map(s =>
-    '<div class="card skill-card"><div class="skill-cat"><i class="fas ' + esc(s.icon || 'fa-layer-group') + '" aria-hidden="true"></i>' + esc(s.cat) + '</div><div class="tags">' +
+    '<div class="card lift skill-card"><div class="skill-cat"><i class="fas ' + esc(s.icon || 'fa-layer-group') + '" aria-hidden="true"></i>' + esc(s.cat) + '</div><div class="tags">' +
     (s.tags || []).map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div></div>'
   ).join('');
 
   renderProjects();
-  renderResume();
 
   $('contact-list').innerHTML =
     contactItem('fas fa-envelope', 'Email', 'mailto:' + l.email, l.email) +
@@ -680,7 +674,7 @@ function renderAll() {
 
 function contactItem(icon, label, href, text) {
   const target = String(href).indexOf('mailto:') === 0 ? '' : ' target="_blank" rel="noopener"';
-  return '<a class="card contact-item" href="' + esc(safeUrl(href)) + '"' + target + '><div class="contact-icon"><i class="' + icon + '" aria-hidden="true"></i></div><div><div class="contact-label">' + label +
+  return '<a class="card lift contact-item" href="' + esc(safeUrl(href)) + '"' + target + '><div class="contact-icon"><i class="' + icon + '" aria-hidden="true"></i></div><div><div class="contact-label">' + label +
     '</div><div class="contact-val">' + esc(text) + '</div></div></a>';
 }
 
@@ -690,7 +684,7 @@ function renderProjects() {
   $('projects-grid').innerHTML = list.map((p, i) => {
     const gh = safeUrl(p.github);
     const img = safeImg(p.image);
-    return '<article class="card project-card' + (p.featured ? ' featured' : '') + '">' +
+    return '<article class="card lift project-card' + (p.featured ? ' featured' : '') + '">' +
       (img ? '<img class="proj-img" src="' + esc(img) + '" alt="' + esc('Screenshot of ' + p.name) + '" loading="lazy"/>' : '') +
       '<div class="proj-head"><div class="proj-icon" aria-hidden="true">' + esc(p.icon || '🚀') + '</div><div>' +
         '<h3 class="proj-name">' + esc(p.name) + '</h3>' + (p.badge ? '<span class="proj-badge">' + esc(p.badge) + '</span>' : '') +
@@ -713,24 +707,7 @@ function renderPhoto(t) {
   const src = data ? safeImg(data.photo) : '';
   const show = !!(t.showPhoto && src);
   $('photoWrap').hidden = !show;
-  if (show) $('resume-photo').src = withV(src, data.photoV);
-}
-
-function renderResume() {
-  const h = data.hero || {}, a = data.about || {}, tr = data.training || {};
-  $('r-name').textContent = data.name || '';
-  $('r-title').textContent = h.title || '';
-  $('r-edu').textContent = a.education || '';
-  $('r-loc').textContent = a.location || '';
-  renderPhoto();
-  const cert = safeImg(tr.certificate);
-  $('training-card').innerHTML =
-    '<div class="tl">Training &amp; Internship</div>' +
-    '<h3>' + esc(tr.title || '') + '</h3>' +
-    '<div class="org">' + esc(tr.org || '') + '</div>' +
-    '<div class="dates">' + esc(tr.dates || '') + '</div>' +
-    (tr.points && tr.points.length ? '<ul>' + tr.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') +
-    (cert ? '<a class="btn btn-small" href="' + esc(withV(cert, tr.certV)) + '" target="_blank" rel="noopener"><i class="fas fa-award"></i>View certificate</a>' : '');
+  if (show) $('hero-photo').src = withV(src, data.photoV);
 }
 
 /* ───────── contact form ───────── */
@@ -847,6 +824,7 @@ function openEditProfile() {
   $('p-title').value = h.title || '';
   $('p-badge').value = h.badge || '';
   $('p-desc').value = h.desc || '';
+  $('p-terminal').value = h.terminal || '';
   for (let i = 0; i < 3; i++) {
     $('p-s' + i + 'n').value = (s[i] || {}).num || '';
     $('p-s' + i + 'l').value = (s[i] || {}).label || '';
@@ -862,7 +840,7 @@ function openEditProfile() {
 }
 async function saveProfile() {
   data.name = $('p-name').value.trim();
-  data.hero = Object.assign({}, data.hero, { badge: $('p-badge').value.trim(), title: $('p-title').value.trim(), desc: $('p-desc').value.trim() });
+  data.hero = { badge: $('p-badge').value.trim(), title: $('p-title').value.trim(), desc: $('p-desc').value.trim(), terminal: $('p-terminal').value.trim() };
   data.stats = [0, 1, 2].map(i => ({ num: $('p-s' + i + 'n').value.trim(), label: $('p-s' + i + 'l').value.trim() })).filter(s => s.num || s.label);
   data.about = {
     paragraphs: $('p-about').value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean),
@@ -931,7 +909,7 @@ async function saveProject() {
     }
     data.projects = data.projects || [];
     if (i >= 0) data.projects[i] = p; else data.projects.unshift(p);
-    renderAll();
+    renderProjects();
     if (await saveData((i >= 0 ? 'Update' : 'Add') + ' project: ' + name)) closeModal('projectModal');
   } finally {
     $('projSaveBtn').disabled = false;
@@ -941,52 +919,15 @@ async function deleteProject(i) {
   const p = data.projects[i];
   if (!confirm('Delete "' + p.name + '" from the portfolio?')) return;
   data.projects.splice(i, 1);
-  renderAll();
+  renderProjects();
   await saveData('Delete project: ' + p.name);
 }
 async function moveProject(i, dir) {
   const j = i + dir;
   if (j < 0 || j >= data.projects.length) return;
   const tmp = data.projects[i]; data.projects[i] = data.projects[j]; data.projects[j] = tmp;
-  renderAll();
+  renderProjects();
   await saveData('Reorder projects');
-}
-
-/* ───────── admin: training ───────── */
-function openEditTraining() {
-  const tr = data.training || {};
-  $('t-title').value = tr.title || '';
-  $('t-org').value = tr.org || '';
-  $('t-dates').value = tr.dates || '';
-  $('t-points').value = (tr.points || []).join('\n');
-  $('t-cert').value = '';
-  $('t-cert-remove').checked = false;
-  $('t-cert-now').textContent = tr.certificate ? 'Current certificate: ' + tr.certificate : 'No certificate picture yet.';
-  $('t-cert-remove').parentElement.hidden = !tr.certificate;
-  openModal('trainingModal');
-}
-async function saveTraining() {
-  const old = data.training || {};
-  const tr = {
-    title: $('t-title').value.trim(), org: $('t-org').value.trim(), dates: $('t-dates').value.trim(),
-    points: $('t-points').value.split('\n').map(s => s.trim()).filter(Boolean)
-  };
-  if (old.certificate && !$('t-cert-remove').checked) { tr.certificate = old.certificate; tr.certV = old.certV; }
-  const file = $('t-cert').files[0];
-  $('trSaveBtn').disabled = true;
-  try {
-    if (file) {
-      busy(true);
-      try { tr.certificate = await uploadImage(file, 'certificate', 'Add certificate picture'); tr.certV = Date.now(); }
-      catch (e) { toast('✗ ' + e.message, 'error'); return; }
-      finally { busy(false); }
-    }
-    data.training = tr;
-    renderResume();
-    if (await saveData('Update training')) closeModal('trainingModal');
-  } finally {
-    $('trSaveBtn').disabled = false;
-  }
 }
 
 /* ───────── admin: format ───────── */
@@ -994,35 +935,56 @@ function fillFormat(t) {
   COLOR_KEYS.forEach(k => { $('f-' + k).value = t[k]; });
   $('f-head').value = t.headFont;
   $('f-body').value = t.bodyFont;
+  $('f-radius').value = String(t.radius);
+  if ($('f-radius').value !== String(t.radius)) {
+    const o = document.createElement('option'); o.value = o.textContent = String(t.radius); $('f-radius').appendChild(o); $('f-radius').value = String(t.radius);
+  }
+  $('f-shadow').value = t.shadow;
+  $('f-bw').value = String(t.bw);
+  $('f-pattern').value = t.pattern;
   $('f-photo').checked = !!t.showPhoto;
+  markTemplate(t);
 }
 function readFormat() {
   const t = {};
   COLOR_KEYS.forEach(k => { t[k] = $('f-' + k).value; });
   t.headFont = $('f-head').value;
   t.bodyFont = $('f-body').value;
+  t.radius = parseInt($('f-radius').value, 10);
+  t.shadow = $('f-shadow').value;
+  t.bw = parseInt($('f-bw').value, 10);
+  t.pattern = $('f-pattern').value;
   t.showPhoto = $('f-photo').checked;
   return cleanTheme(t);
+}
+function markTemplate(t) {
+  document.querySelectorAll('#tplList .tpl').forEach((b, i) => {
+    const x = TEMPLATES[i].t;
+    const same = COLOR_KEYS.every(k => x[k].toLowerCase() === t[k].toLowerCase()) && x.headFont === t.headFont && x.bodyFont === t.bodyFont;
+    b.classList.toggle('on', same);
+    b.setAttribute('aria-pressed', same ? 'true' : 'false');
+  });
 }
 function openEditFormat() {
   themeBefore = cleanTheme(data.theme);
   const opts = Object.keys(FONTS).map(f => '<option>' + esc(f) + '</option>').join('');
   $('f-head').innerHTML = opts;
   $('f-body').innerHTML = opts;
-  $('presetList').innerHTML = PRESETS.map((p, i) =>
-    '<button type="button" class="swatch" onclick="usePreset(' + i + ')"><span style="background:' + p.t.bg + '"></span><span style="background:' + p.t.accent + '"></span>' + esc(p.name) + '</button>'
+  $('tplList').innerHTML = TEMPLATES.map((p, i) =>
+    '<button type="button" class="tpl" onclick="useTemplate(' + i + ')"><span class="tpl-sw"><span style="background:' + p.t.bg + '"></span><span style="background:' + p.t.accent + '"></span><span style="background:' + p.t.accent2 + '"></span></span>' + esc(p.name) + '</button>'
   ).join('');
   fillFormat(themeBefore);
   openModal('formatModal');
 }
-function usePreset(i) {
-  const t = cleanTheme(Object.assign({}, PRESETS[i].t, { showPhoto: $('f-photo').checked }));
+function useTemplate(i) {
+  const t = cleanTheme(Object.assign({}, TEMPLATES[i].t, { showPhoto: $('f-photo').checked }));
   fillFormat(t);
   applyTheme(t);
 }
-function previewFormat() { applyTheme(readFormat()); }
+function previewFormat() { const t = readFormat(); markTemplate(t); applyTheme(t); }
 function cancelFormat() {
   if (themeBefore) applyTheme(themeBefore);
+  themeBefore = null;
   closeModal('formatModal');
 }
 async function saveFormat() {
@@ -1082,7 +1044,8 @@ function onMarkTap(e) {
 document.addEventListener('DOMContentLoaded', () => {
   $('clMark').addEventListener('click', onMarkTap);
   $('tokenInput').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
-  ['bg', 'card', 'ink', 'muted', 'accent', 'accent2', 'head', 'body', 'photo'].forEach(k => $('f-' + k).addEventListener('input', previewFormat));
+  ['bg', 'card', 'ink', 'muted', 'line', 'accent', 'accent2', 'head', 'body', 'radius', 'shadow', 'bw', 'pattern', 'photo']
+    .forEach(k => $('f-' + k).addEventListener('input', previewFormat));
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if ($('formatModal').classList.contains('open')) { cancelFormat(); return; }
