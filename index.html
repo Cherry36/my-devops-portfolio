@@ -62,11 +62,13 @@ html[data-shadow="hard"] .btn-primary{border-color:var(--line);}
 .hero-title{font-family:var(--font-head);font-weight:600;font-size:clamp(1.1rem,2.5vw,1.45rem);color:var(--accent);margin-bottom:14px;}
 .hero-desc{font-size:1.05rem;color:var(--muted);max-width:580px;}
 .hero-box{position:relative;padding:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;}
-.photo-wrap{position:relative;width:132px;height:132px;flex-shrink:0;margin-bottom:4px;}
-.photo-wrap img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--line);background:var(--bg);}
-.photo-wrap::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px dashed var(--accent);animation:spin 24s linear infinite;}
+.menu-wrap{position:relative;}
+.menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:50;min-width:220px;padding:6px;display:flex;flex-direction:column;text-align:left;}
+.menu[hidden]{display:none;}
+.menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:min(var(--radius),8px);color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;}
+.menu a:hover,.menu a:focus{background:var(--accent);color:var(--on-accent);outline:none;}
 .box-label{font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;}
-.box-text{color:var(--muted);font-size:.97rem;}
+.box-text{color:var(--muted);font-size:1.05rem;max-width:340px;}
 .box-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px;}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;}
 .stat{border:var(--bw) solid var(--line);border-radius:min(var(--radius),12px);padding:16px 20px;background:var(--card);box-shadow:var(--sh-btn);}
@@ -248,12 +250,17 @@ html.js .reveal.in{opacity:1;transform:none;}
       <p class="hero-desc bounce d2" id="hero-desc"></p>
     </div>
     <div class="card hero-box bounce d2">
-      <div class="photo-wrap" id="photoWrap" hidden><img id="hero-photo" alt="Photo of Charan Teja Gadde" width="132" height="132"/></div>
       <div class="box-label">About me</div>
       <p class="box-text" id="box-about"></p>
       <div class="box-btns">
         <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket" aria-hidden="true"></i>View Projects</a>
-        <a href="resume.pdf" target="_blank" rel="noopener" class="btn"><i class="fas fa-file-lines" aria-hidden="true"></i>My Resume</a>
+        <div class="menu-wrap">
+          <button type="button" class="btn" id="resumeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="resumeMenu"><i class="fas fa-file-lines" aria-hidden="true"></i>My Resume <i class="fas fa-chevron-down" aria-hidden="true" style="font-size:.75em"></i></button>
+          <div class="menu card" id="resumeMenu" hidden>
+            <a href="resume.pdf" target="_blank" rel="noopener"><i class="fas fa-eye" aria-hidden="true"></i>View resume online</a>
+            <a href="resume.pdf" download="Charan-Teja-Gadde-Resume.pdf"><i class="fas fa-download" aria-hidden="true"></i>Download resume</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -383,13 +390,14 @@ html.js .reveal.in{opacity:1;transform:none;}
     </div>
     <div class="form-group"><label for="p-badge">Badge (top of page)</label><input id="p-badge"/></div>
     <div class="form-group"><label for="p-desc">Short intro</label><textarea id="p-desc"></textarea></div>
+    <div class="form-group"><label for="p-summary">One-line summary (About me box at the top)</label><input id="p-summary"/></div>
     <div class="form-group"><label for="p-terminal">Terminal line</label><input id="p-terminal"/></div>
     <div class="form-row">
       <div class="form-group"><label for="p-s0n">Number 1</label><input id="p-s0n"/><input id="p-s0l" aria-label="Number 1 label" style="margin-top:6px;"/></div>
       <div class="form-group"><label for="p-s1n">Number 2</label><input id="p-s1n"/><input id="p-s1l" aria-label="Number 2 label" style="margin-top:6px;"/></div>
       <div class="form-group"><label for="p-s2n">Number 3</label><input id="p-s2n"/><input id="p-s2l" aria-label="Number 3 label" style="margin-top:6px;"/></div>
     </div>
-    <div class="form-group"><label for="p-about">About me (leave an empty line between paragraphs; the first one also shows in the top box)</label><textarea id="p-about" style="min-height:180px;"></textarea></div>
+    <div class="form-group"><label for="p-about">About me (leave an empty line between paragraphs)</label><textarea id="p-about" style="min-height:180px;"></textarea></div>
     <div class="form-row">
       <div class="form-group"><label for="p-location">Location</label><input id="p-location"/></div>
       <div class="form-group"><label for="p-education">Education</label><input id="p-education"/></div>
@@ -485,10 +493,7 @@ html.js .reveal.in{opacity:1;transform:none;}
       <div class="form-group"><label for="f-bw">Border</label><select id="f-bw"><option value="1">Thin</option><option value="2">Medium</option><option value="3">Thick</option></select></div>
       <div class="form-group"><label for="f-pattern">Background pattern</label><select id="f-pattern"><option value="none">None</option><option value="grid">Grid</option><option value="dots">Dots</option><option value="stars">Stars</option></select></div>
     </div>
-    <div class="form-row">
-      <div class="form-group"><label style="display:flex;align-items:center;gap:8px;margin-top:30px;"><input type="checkbox" id="f-photo" style="width:auto;"/> Show my photo</label></div>
-      <div class="form-group"><label for="f-place">Photo place</label><select id="f-place"><option value="both">Top box and About section</option><option value="top">Top box only</option><option value="about">About section only</option></select></div>
-    </div>
+    <div class="form-group"><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="f-photo" style="width:auto;"/> Show my photo in the About section</label></div>
     <div class="modal-actions">
       <button class="btn btn-primary" onclick="saveFormat()"><i class="fas fa-save"></i>Save</button>
       <button class="btn" onclick="cancelFormat()">Cancel</button>
@@ -550,7 +555,8 @@ const TEMPLATES = [
   T('15 · Mission Control', '#0b1120', '#0f172a', '#e2e8f0', '#a3b1c6', '#1e293b', '#2563eb', '#22c55e', 'Chakra Petch', 'Chakra Petch', 6, 'none', 1, 'none'),
   T('16 · Black & Gold', '#0c0a09', '#1c1917', '#f5f5f4', '#d6d3d1', '#57472a', '#e5c76b', '#e5c76b', 'Cormorant Garamond', 'Manrope', 2, 'none', 1, 'none')
 ];
-const DEFAULT_THEME = Object.assign({ showPhoto: true, photoPlace: 'both' }, TEMPLATES[5].t);
+const DEFAULT_THEME = Object.assign({ showPhoto: true }, TEMPLATES[5].t);
+const DEFAULT_SUMMARY = 'DevOps fresher who builds CI/CD pipelines with Jenkins, Docker and Kubernetes on AWS.';
 
 let data = null;
 let token = sessionStorage.getItem('gh_token') || '';
@@ -596,7 +602,6 @@ function cleanTheme(t) {
   const b = parseInt(t.bw, 10); if (b >= 1 && b <= 3) out.bw = b;
   if (['none', 'grid', 'dots', 'stars'].indexOf(t.pattern) >= 0) out.pattern = t.pattern;
   if (typeof t.showPhoto === 'boolean') out.showPhoto = t.showPhoto;
-  if (['both', 'top', 'about'].indexOf(t.photoPlace) >= 0) out.photoPlace = t.photoPlace;
   return out;
 }
 function textOn(hex) {
@@ -655,7 +660,7 @@ function renderAll() {
   $('hero-title').textContent = h.title || '';
   $('hero-desc').textContent = h.desc || '';
   $('hero-terminal').textContent = h.terminal || '';
-  $('box-about').textContent = (a.paragraphs || [])[0] || '';
+  $('box-about').textContent = h.summary || DEFAULT_SUMMARY;
   $('hero-stats').innerHTML = (data.stats || []).map(s =>
     '<div class="stat"><div class="stat-num">' + esc(s.num) + '</div><div class="stat-label">' + esc(s.label) + '</div></div>'
   ).join('');
@@ -721,11 +726,8 @@ function renderPhoto(t) {
   t = t || cleanTheme(data && data.theme);
   const src = data ? safeImg(data.photo) : '';
   const show = !!(t.showPhoto && src);
-  const top = show && t.photoPlace !== 'about', about = show && t.photoPlace !== 'top';
-  $('photoWrap').hidden = !top;
-  $('aboutPhotoWrap').hidden = !about;
-  if (top) $('hero-photo').src = withV(src, data.photoV);
-  if (about) $('about-photo').src = withV(src, data.photoV);
+  $('aboutPhotoWrap').hidden = !show;
+  if (show) $('about-photo').src = withV(src, data.photoV);
 }
 
 /* ───────── contact form ───────── */
@@ -848,6 +850,7 @@ function openEditProfile() {
   $('p-title').value = h.title || '';
   $('p-badge').value = h.badge || '';
   $('p-desc').value = h.desc || '';
+  $('p-summary').value = h.summary || DEFAULT_SUMMARY;
   $('p-terminal').value = h.terminal || '';
   for (let i = 0; i < 3; i++) {
     $('p-s' + i + 'n').value = (s[i] || {}).num || '';
@@ -864,7 +867,7 @@ function openEditProfile() {
 }
 async function saveProfile() {
   data.name = $('p-name').value.trim();
-  data.hero = { badge: $('p-badge').value.trim(), title: $('p-title').value.trim(), desc: $('p-desc').value.trim(), terminal: $('p-terminal').value.trim() };
+  data.hero = { badge: $('p-badge').value.trim(), title: $('p-title').value.trim(), desc: $('p-desc').value.trim(), summary: $('p-summary').value.trim(), terminal: $('p-terminal').value.trim() };
   data.stats = [0, 1, 2].map(i => ({ num: $('p-s' + i + 'n').value.trim(), label: $('p-s' + i + 'l').value.trim() })).filter(s => s.num || s.label);
   data.about = {
     paragraphs: $('p-about').value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean),
@@ -967,7 +970,6 @@ function fillFormat(t) {
   $('f-bw').value = String(t.bw);
   $('f-pattern').value = t.pattern;
   $('f-photo').checked = !!t.showPhoto;
-  $('f-place').value = t.photoPlace;
   markTemplate(t);
 }
 function readFormat() {
@@ -980,7 +982,6 @@ function readFormat() {
   t.bw = parseInt($('f-bw').value, 10);
   t.pattern = $('f-pattern').value;
   t.showPhoto = $('f-photo').checked;
-  t.photoPlace = $('f-place').value;
   return cleanTheme(t);
 }
 function markTemplate(t) {
@@ -1003,7 +1004,7 @@ function openEditFormat() {
   openModal('formatModal');
 }
 function useTemplate(i) {
-  const t = cleanTheme(Object.assign({}, TEMPLATES[i].t, { showPhoto: $('f-photo').checked, photoPlace: $('f-place').value }));
+  const t = cleanTheme(Object.assign({}, TEMPLATES[i].t, { showPhoto: $('f-photo').checked }));
   fillFormat(t);
   applyTheme(t);
 }
@@ -1069,8 +1070,14 @@ function onMarkTap(e) {
 
 document.addEventListener('DOMContentLoaded', () => {
   $('clMark').addEventListener('click', onMarkTap);
+  const rb = $('resumeBtn'), rm = $('resumeMenu');
+  const setMenu = open => { rm.hidden = !open; rb.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+  rb.addEventListener('click', e => { e.stopPropagation(); setMenu(rm.hidden); if (!rm.hidden) rm.querySelector('a').focus(); });
+  rm.addEventListener('click', () => setMenu(false));
+  document.addEventListener('click', e => { if (!rm.hidden && !rm.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !rm.hidden) { setMenu(false); rb.focus(); } });
   $('tokenInput').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
-  ['bg', 'card', 'ink', 'muted', 'line', 'accent', 'accent2', 'head', 'body', 'radius', 'shadow', 'bw', 'pattern', 'photo', 'place']
+  ['bg', 'card', 'ink', 'muted', 'line', 'accent', 'accent2', 'head', 'body', 'radius', 'shadow', 'bw', 'pattern', 'photo']
     .forEach(k => $('f-' + k).addEventListener('input', previewFormat));
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
