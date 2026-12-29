@@ -68,7 +68,7 @@ html[data-shadow="hard"] .btn-primary{border-color:var(--line);}
 .menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:min(var(--radius),8px);color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;}
 .menu a:hover,.menu a:focus{background:var(--accent);color:var(--on-accent);outline:none;}
 .box-label{font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;}
-.box-text{color:var(--muted);font-size:1.05rem;max-width:340px;}
+.box-text{color:var(--ink);font-size:1.08rem;line-height:1.65;max-width:380px;}
 .box-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px;}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;}
 .stat{border:var(--bw) solid var(--line);border-radius:min(var(--radius),12px);padding:16px 20px;background:var(--card);box-shadow:var(--sh-btn);}
@@ -250,7 +250,6 @@ html.js .reveal.in{opacity:1;transform:none;}
       <p class="hero-desc bounce d2" id="hero-desc"></p>
     </div>
     <div class="card hero-box bounce d2">
-      <div class="box-label">About me</div>
       <p class="box-text" id="box-about"></p>
       <div class="box-btns">
         <a href="#projects" class="btn btn-primary"><i class="fas fa-rocket" aria-hidden="true"></i>View Projects</a>
@@ -390,7 +389,7 @@ html.js .reveal.in{opacity:1;transform:none;}
     </div>
     <div class="form-group"><label for="p-badge">Badge (top of page)</label><input id="p-badge"/></div>
     <div class="form-group"><label for="p-desc">Short intro</label><textarea id="p-desc"></textarea></div>
-    <div class="form-group"><label for="p-summary">One-line summary (About me box at the top)</label><input id="p-summary"/></div>
+    <div class="form-group"><label for="p-summary">Short summary (2-3 lines, box at the top)</label><input id="p-summary"/></div>
     <div class="form-group"><label for="p-terminal">Terminal line</label><input id="p-terminal"/></div>
     <div class="form-row">
       <div class="form-group"><label for="p-s0n">Number 1</label><input id="p-s0n"/><input id="p-s0l" aria-label="Number 1 label" style="margin-top:6px;"/></div>
@@ -556,7 +555,7 @@ const TEMPLATES = [
   T('16 · Black & Gold', '#0c0a09', '#1c1917', '#f5f5f4', '#d6d3d1', '#57472a', '#e5c76b', '#e5c76b', 'Cormorant Garamond', 'Manrope', 2, 'none', 1, 'none')
 ];
 const DEFAULT_THEME = Object.assign({ showPhoto: true }, TEMPLATES[5].t);
-const DEFAULT_SUMMARY = 'DevOps fresher who builds CI/CD pipelines with Jenkins, Docker and Kubernetes on AWS.';
+const DEFAULT_SUMMARY = 'I am a DevOps fresher who likes to automate things. I build CI/CD pipelines with Jenkins, Docker and Kubernetes on AWS, and I made Deploy Doctor to explain failed Jenkins builds.';
 
 let data = null;
 let token = sessionStorage.getItem('gh_token') || '';
