@@ -80,6 +80,7 @@ html[data-shadow="hard"] .btn-primary{border-color:var(--line);}
 
 /* ── SECTIONS ── */
 section.block{max-width:1120px;margin:0 auto;padding:72px 24px;}
+section.block,#home{scroll-margin-top:72px;}
 .rule{max-width:1072px;margin:0 auto;border:none;border-top:2px dashed color-mix(in srgb,var(--line) 40%,transparent);}
 .section-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:36px;}
 .section-tag{font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
@@ -95,6 +96,9 @@ body.admin-mode .edit-btn{display:inline-flex !important;}
 .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start;}
 .about-text p{color:var(--muted);font-size:1.02rem;margin-bottom:14px;}
 .info-card{padding:8px 22px;}
+.about-side{display:flex;flex-direction:column;gap:24px;}
+.about-photo{align-self:center;width:min(100%,300px);aspect-ratio:1/1;padding:0;overflow:hidden;}
+.about-photo img{width:100%;height:100%;object-fit:cover;}
 .info-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 40%,transparent);}
 .info-row:last-child{border-bottom:none;}
 .info-icon{width:20px;text-align:center;color:var(--accent);}
@@ -204,6 +208,10 @@ html.js .reveal.in{opacity:1;transform:none;}
   .nav-inner{padding:10px 16px;}
   .nav-links a{padding:6px 8px;font-size:.85rem;}
   .hero-box{padding:22px 18px;}
+  section.block,#home{scroll-margin-top:124px;}
+  .info-card{padding:6px 16px;}
+  .info-label{width:70px;}
+  .info-icon{display:none;}
 }
 </style>
 <script>document.documentElement.classList.add('js');</script>
@@ -267,7 +275,10 @@ html.js .reveal.in{opacity:1;transform:none;}
   </div>
   <div class="about-grid">
     <div class="about-text" id="about-text"></div>
-    <div class="card info-card" id="info-card"></div>
+    <div class="about-side">
+      <div class="card about-photo" id="aboutPhotoWrap" hidden><img id="about-photo" alt="Photo of Charan Teja Gadde" width="300" height="300"/></div>
+      <div class="card info-card" id="info-card"></div>
+    </div>
   </div>
 </section>
 <hr class="rule"/>
@@ -474,7 +485,10 @@ html.js .reveal.in{opacity:1;transform:none;}
       <div class="form-group"><label for="f-bw">Border</label><select id="f-bw"><option value="1">Thin</option><option value="2">Medium</option><option value="3">Thick</option></select></div>
       <div class="form-group"><label for="f-pattern">Background pattern</label><select id="f-pattern"><option value="none">None</option><option value="grid">Grid</option><option value="dots">Dots</option><option value="stars">Stars</option></select></div>
     </div>
-    <div class="form-group"><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="f-photo" style="width:auto;"/> Show my photo in the top box</label></div>
+    <div class="form-row">
+      <div class="form-group"><label style="display:flex;align-items:center;gap:8px;margin-top:30px;"><input type="checkbox" id="f-photo" style="width:auto;"/> Show my photo</label></div>
+      <div class="form-group"><label for="f-place">Photo place</label><select id="f-place"><option value="both">Top box and About section</option><option value="top">Top box only</option><option value="about">About section only</option></select></div>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-primary" onclick="saveFormat()"><i class="fas fa-save"></i>Save</button>
       <button class="btn" onclick="cancelFormat()">Cancel</button>
@@ -536,7 +550,7 @@ const TEMPLATES = [
   T('15 · Mission Control', '#0b1120', '#0f172a', '#e2e8f0', '#a3b1c6', '#1e293b', '#2563eb', '#22c55e', 'Chakra Petch', 'Chakra Petch', 6, 'none', 1, 'none'),
   T('16 · Black & Gold', '#0c0a09', '#1c1917', '#f5f5f4', '#d6d3d1', '#57472a', '#e5c76b', '#e5c76b', 'Cormorant Garamond', 'Manrope', 2, 'none', 1, 'none')
 ];
-const DEFAULT_THEME = Object.assign({ showPhoto: true }, TEMPLATES[5].t);
+const DEFAULT_THEME = Object.assign({ showPhoto: true, photoPlace: 'both' }, TEMPLATES[5].t);
 
 let data = null;
 let token = sessionStorage.getItem('gh_token') || '';
@@ -563,7 +577,7 @@ function toast(msg, type) {
   t.textContent = msg;
   t.className = 'toast show ' + (type || 'info');
   clearTimeout(t._timer);
-  t._timer = setTimeout(() => { t.className = 'toast'; }, 4000);
+  t._timer = setTimeout(() => { t.className = 'toast'; }, type === 'error' ? 10000 : 4000);
 }
 function busy(on) { $('progress-bar').classList.toggle('visible', on); }
 function shortLink(u) { return String(u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); }
@@ -582,6 +596,7 @@ function cleanTheme(t) {
   const b = parseInt(t.bw, 10); if (b >= 1 && b <= 3) out.bw = b;
   if (['none', 'grid', 'dots', 'stars'].indexOf(t.pattern) >= 0) out.pattern = t.pattern;
   if (typeof t.showPhoto === 'boolean') out.showPhoto = t.showPhoto;
+  if (['both', 'top', 'about'].indexOf(t.photoPlace) >= 0) out.photoPlace = t.photoPlace;
   return out;
 }
 function textOn(hex) {
@@ -706,8 +721,11 @@ function renderPhoto(t) {
   t = t || cleanTheme(data && data.theme);
   const src = data ? safeImg(data.photo) : '';
   const show = !!(t.showPhoto && src);
-  $('photoWrap').hidden = !show;
-  if (show) $('hero-photo').src = withV(src, data.photoV);
+  const top = show && t.photoPlace !== 'about', about = show && t.photoPlace !== 'top';
+  $('photoWrap').hidden = !top;
+  $('aboutPhotoWrap').hidden = !about;
+  if (top) $('hero-photo').src = withV(src, data.photoV);
+  if (about) $('about-photo').src = withV(src, data.photoV);
 }
 
 /* ───────── contact form ───────── */
@@ -770,17 +788,23 @@ function bytesToB64(bytes) {
   for (let i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
   return btoa(bin);
 }
+function saveError(status, path) {
+  if (status === 403) return 'Not saved: this token cannot write. On GitHub open the token, set Repository permissions → Contents → Read and write, save, then log out and log in here again.';
+  if (status === 404) return 'Not saved: this token cannot see the my-devops-portfolio repo. Give the token access to that repo.';
+  if (status === 409 || status === 422) return 'Not saved: ' + path + ' changed on GitHub at the same time. Refresh the page and try again.';
+  return 'Not saved (GitHub answered HTTP ' + status + '). Try again in a minute.';
+}
 async function saveFile(path, b64, message) {
   const url = API + '/repos/' + REPO.owner + '/' + REPO.name + '/contents/' + path;
   let sha;
   const cur = await fetch(url + '?ref=' + REPO.branch, { headers: ghHeaders(), cache: 'no-store' });
   if (cur.ok) sha = (await cur.json()).sha;
-  else if (cur.status !== 404) throw new Error('Could not read ' + path + ' (HTTP ' + cur.status + ')');
+  else if (cur.status !== 404) throw new Error(saveError(cur.status, path));
   const body = { message: message, content: b64, branch: REPO.branch };
   if (sha) body.sha = sha;
   const res = await fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders()), body: JSON.stringify(body) });
   if (res.status === 401) { logout(); throw new Error('Token expired. Please log in again.'); }
-  if (!res.ok) throw new Error('Save failed (HTTP ' + res.status + ')');
+  if (!res.ok) throw new Error(saveError(res.status, path));
 }
 async function saveData(message) {
   busy(true);
@@ -943,6 +967,7 @@ function fillFormat(t) {
   $('f-bw').value = String(t.bw);
   $('f-pattern').value = t.pattern;
   $('f-photo').checked = !!t.showPhoto;
+  $('f-place').value = t.photoPlace;
   markTemplate(t);
 }
 function readFormat() {
@@ -955,6 +980,7 @@ function readFormat() {
   t.bw = parseInt($('f-bw').value, 10);
   t.pattern = $('f-pattern').value;
   t.showPhoto = $('f-photo').checked;
+  t.photoPlace = $('f-place').value;
   return cleanTheme(t);
 }
 function markTemplate(t) {
@@ -977,7 +1003,7 @@ function openEditFormat() {
   openModal('formatModal');
 }
 function useTemplate(i) {
-  const t = cleanTheme(Object.assign({}, TEMPLATES[i].t, { showPhoto: $('f-photo').checked }));
+  const t = cleanTheme(Object.assign({}, TEMPLATES[i].t, { showPhoto: $('f-photo').checked, photoPlace: $('f-place').value }));
   fillFormat(t);
   applyTheme(t);
 }
@@ -1044,7 +1070,7 @@ function onMarkTap(e) {
 document.addEventListener('DOMContentLoaded', () => {
   $('clMark').addEventListener('click', onMarkTap);
   $('tokenInput').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
-  ['bg', 'card', 'ink', 'muted', 'line', 'accent', 'accent2', 'head', 'body', 'radius', 'shadow', 'bw', 'pattern', 'photo']
+  ['bg', 'card', 'ink', 'muted', 'line', 'accent', 'accent2', 'head', 'body', 'radius', 'shadow', 'bw', 'pattern', 'photo', 'place']
     .forEach(k => $('f-' + k).addEventListener('input', previewFormat));
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
