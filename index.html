@@ -247,7 +247,7 @@ body.admin-mode .admin-bar{display:flex;}
 
 <!-- ══════════ NAV ══════════ -->
 <nav>
-  <div class="nav-logo">CTG<span>.dev</span></div>
+  <div class="nav-logo" id="navLogo" style="cursor:default;user-select:none;-webkit-user-select:none;">CTG<span>.dev</span></div>
   <ul class="nav-links">
     <li><a href="#home">Home</a></li>
     <li><a href="#about">About</a></li>
@@ -256,9 +256,7 @@ body.admin-mode .admin-bar{display:flex;}
     <li><a href="#contact">Contact</a></li>
     <li><a href="resume.pdf" target="_blank">Resume</a></li>
   </ul>
-  <div class="nav-right">
-    <button class="admin-btn" id="adminBtn" onclick="openAdmin()"><i class="fas fa-shield-halved"></i> Admin</button>
-  </div>
+
 </nav>
 
 <!-- ══════════ HERO ══════════ -->
@@ -637,13 +635,11 @@ async function login() {
 }
 function enterAdmin() {
   document.body.classList.add('admin-mode');
-  $('adminBtn').classList.add('active');
 }
 function logout() {
   token = '';
   sessionStorage.removeItem('gh_token');
   document.body.classList.remove('admin-mode');
-  $('adminBtn').classList.remove('active');
   toast('Logged out', 'info');
 }
 
@@ -798,7 +794,16 @@ function uploadResume(input) {
 }
 
 /* ───────── start ───────── */
+/* Hidden admin entry: double-click / double-tap the CTG.dev logo */
+let lastTap = 0;
+function onLogoTap(e) {
+  const now = Date.now();
+  if (now - lastTap < 450) { lastTap = 0; e.preventDefault(); openAdmin(); }
+  else lastTap = now;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  $('navLogo').addEventListener('click', onLogoTap);
   $('tokenInput').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open')); });
   if (token) enterAdmin();
