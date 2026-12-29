@@ -7,9 +7,18 @@
     "terminal": "git push origin main && echo \"learning every day\""
   },
   "stats": [
-    { "num": "5", "label": "Projects" },
-    { "num": "15+", "label": "Tools & Tech" },
-    { "num": "4 mo", "label": "AWS DevOps Training" }
+    {
+      "num": "5",
+      "label": "Projects"
+    },
+    {
+      "num": "15+",
+      "label": "Tools & Tech"
+    },
+    {
+      "num": "4 mo",
+      "label": "AWS DevOps Training"
+    }
   ],
   "about": {
     "paragraphs": [
@@ -28,11 +37,64 @@
     "github": "https://github.com/Cherry36"
   },
   "skills": [
-    { "cat": "Cloud", "icon": "fa-cloud", "tags": ["AWS", "EC2", "VPC", "IAM", "S3", "Route 53", "ELB", "Auto Scaling", "EBS"] },
-    { "cat": "CI/CD & Build", "icon": "fa-gears", "tags": ["Jenkins", "Maven", "SonarQube", "JFrog Artifactory", "Nexus", "Apache Tomcat"] },
-    { "cat": "Containers & Config", "icon": "fa-cubes", "tags": ["Docker", "Kubernetes", "Helm", "Ansible"] },
-    { "cat": "Version Control & OS", "icon": "fa-code-branch", "tags": ["Git", "GitHub", "Red Hat Linux 9", "Windows"] },
-    { "cat": "Programming (basic)", "icon": "fa-terminal", "tags": ["Python", "Flask", "pytest", "SQLite", "REST APIs"] }
+    {
+      "cat": "Cloud",
+      "icon": "fa-cloud",
+      "tags": [
+        "AWS",
+        "EC2",
+        "VPC",
+        "IAM",
+        "S3",
+        "Route 53",
+        "ELB",
+        "Auto Scaling",
+        "EBS"
+      ]
+    },
+    {
+      "cat": "CI/CD & Build",
+      "icon": "fa-gears",
+      "tags": [
+        "Jenkins",
+        "Maven",
+        "SonarQube",
+        "JFrog Artifactory",
+        "Nexus",
+        "Apache Tomcat"
+      ]
+    },
+    {
+      "cat": "Containers & Config",
+      "icon": "fa-cubes",
+      "tags": [
+        "Docker",
+        "Kubernetes",
+        "Helm",
+        "Ansible"
+      ]
+    },
+    {
+      "cat": "Version Control & OS",
+      "icon": "fa-code-branch",
+      "tags": [
+        "Git",
+        "GitHub",
+        "Red Hat Linux 9",
+        "Windows"
+      ]
+    },
+    {
+      "cat": "Programming (basic)",
+      "icon": "fa-terminal",
+      "tags": [
+        "Python",
+        "Flask",
+        "pytest",
+        "SQLite",
+        "REST APIs"
+      ]
+    }
   ],
   "projects": [
     {
@@ -41,7 +103,14 @@
       "badge": "Own project",
       "featured": true,
       "desc": "When a Jenkins build fails, Deploy Doctor reads the console log, finds the cause using 10 rules for common errors (Maven, port in use, permissions, memory, disk, Docker, Git) and sends the problem, the error line and the fix to Telegram. It checks Jenkins every 30 seconds through the REST API, saves every failure in SQLite so the same build never alerts twice, and shows the history on a Flask dashboard. Covered by 9 pytest tests.",
-      "tags": ["Python", "Jenkins REST API", "SQLite", "Flask", "Telegram Bot API", "pytest"],
+      "tags": [
+        "Python",
+        "Jenkins REST API",
+        "SQLite",
+        "Flask",
+        "Telegram Bot API",
+        "pytest"
+      ],
       "github": "https://github.com/Cherry36/deploy-doctor"
     },
     {
@@ -50,7 +119,12 @@
       "badge": "Training",
       "featured": false,
       "desc": "A Jenkins pipeline builds a Java app with Maven, packs it into a Docker image with Tomcat, pushes it to Docker Hub and deploys it to Kubernetes with Helm. Rolling updates keep the app up during a release, and an HPA scales pods with CPU load.",
-      "tags": ["Jenkins", "Docker", "Kubernetes", "Helm"],
+      "tags": [
+        "Jenkins",
+        "Docker",
+        "Kubernetes",
+        "Helm"
+      ],
       "github": "https://github.com/Cherry36/04-docker-kubernetes-helm-jenkins"
     },
     {
@@ -59,7 +133,12 @@
       "badge": "Training",
       "featured": false,
       "desc": "Jenkins builds the WAR file and Ansible roles install Java and Tomcat and deploy the app to 3 Linux VMs, one server at a time, so every server is set up the same way.",
-      "tags": ["Jenkins", "Ansible", "Tomcat", "Linux"],
+      "tags": [
+        "Jenkins",
+        "Ansible",
+        "Tomcat",
+        "Linux"
+      ],
       "github": "https://github.com/Cherry36/03-jenkins-ansible-vm-deploy"
     },
     {
@@ -68,7 +147,13 @@
       "badge": "Training",
       "featured": false,
       "desc": "Every Git commit triggers the pipeline through a GitHub webhook: Maven build and tests, SonarQube analysis with a quality gate, upload to JFrog Artifactory and deployment to Tomcat.",
-      "tags": ["Jenkins", "Maven", "SonarQube", "JFrog", "Tomcat"],
+      "tags": [
+        "Jenkins",
+        "Maven",
+        "SonarQube",
+        "JFrog",
+        "Tomcat"
+      ],
       "github": "https://github.com/Cherry36/02-jenkins-scripted-pipeline"
     },
     {
@@ -77,8 +162,36 @@
       "badge": "Training",
       "featured": false,
       "desc": "A Java web app taken through the full flow by hand: built with Maven, checked with SonarQube, stored in JFrog Artifactory and deployed to Tomcat.",
-      "tags": ["Maven", "SonarQube", "JFrog", "Tomcat"],
+      "tags": [
+        "Maven",
+        "SonarQube",
+        "JFrog",
+        "Tomcat"
+      ],
       "github": "https://github.com/Cherry36/01-maven-sonarqube-jfrog-tomcat"
     }
-  ]
+  ],
+  "photo": "profile.jpg",
+  "photoV": 1,
+  "training": {
+    "title": "AWS DevOps Training and Internship",
+    "org": "SRISH Software Technologies LLP, Hyderabad",
+    "dates": "Jan 2026 – Apr 2026",
+    "points": [
+      "Completed classroom training in AWS DevOps.",
+      "Built 4 hands-on projects during the internship, covering CI/CD, containers, configuration management and AWS.",
+      "Worked with Jenkins, Maven, SonarQube, JFrog, Docker, Kubernetes, Helm and Ansible."
+    ]
+  },
+  "theme": {
+    "bg": "#f6ecd9",
+    "card": "#fff7ed",
+    "ink": "#3b1d0e",
+    "muted": "#5b3a24",
+    "accent": "#c2410c",
+    "accent2": "#facc15",
+    "headFont": "Fraunces",
+    "bodyFont": "DM Sans",
+    "showPhoto": true
+  }
 }
