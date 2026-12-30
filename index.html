@@ -27,6 +27,7 @@ html[data-pattern="stars"] body{background-image:radial-gradient(rgba(255,255,25
 a{color:var(--accent);}
 img{max-width:100%;display:block;}
 ::selection{background:var(--accent2);color:var(--on-accent2);}
+html.theme-wait body{visibility:hidden;}
 
 /* ── NAV ── */
 nav{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:var(--bw) solid var(--line);}
@@ -228,7 +229,25 @@ html.js .reveal.in{opacity:1;transform:none;}
   .info-icon{display:none;}
 }
 </style>
-<script>document.documentElement.classList.add('js');</script>
+<script>
+/* Paint the last saved look at once, before the page shows, so there is no flash of the default look. */
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem('pf_theme') || 'null'); } catch (e) { saved = null; }
+  if (saved && saved.vars) {
+    for (var k in saved.vars) root.style.setProperty(k, saved.vars[k]);
+    root.setAttribute('data-shadow', saved.shadow || 'hard');
+    root.setAttribute('data-pattern', saved.pattern || 'none');
+    if (saved.href) document.getElementById('fontLink').href = saved.href;
+  } else {
+    /* First visit: wait briefly for the saved look instead of showing the default one. */
+    root.classList.add('theme-wait');
+    setTimeout(function () { root.classList.remove('theme-wait'); }, 1500);
+  }
+})();
+</script>
 </head>
 <body>
 
@@ -581,6 +600,7 @@ const MAX_IMG = 2 * 1024 * 1024;
    through ADMIN_API, which keeps the GitHub token encrypted and saves files to GitHub. */
 const MSG_API = 'https://yvxunyoaniyucppjumqp.supabase.co/functions/v1/portfolio-messages';
 const ADMIN_API = 'https://yvxunyoaniyucppjumqp.supabase.co/functions/v1/portfolio-admin';
+const IMG_STORE = 'https://yvxunyoaniyucppjumqp.supabase.co/storage/v1/object/public/portfolio-images/';
 
 const FONTS = {
   'Fraunces': ['Fraunces:opsz,wght@9..144,600;9..144,800', 'serif'],
@@ -692,23 +712,28 @@ const SHADOWS = {
   glow: ['0 0 26px color-mix(in srgb,var(--accent) 22%,transparent)', '0 0 36px color-mix(in srgb,var(--accent) 40%,transparent)', '0 0 14px color-mix(in srgb,var(--accent) 35%,transparent)', '0 0 22px color-mix(in srgb,var(--accent) 55%,transparent)'],
   none: ['none', '0 0 0 1px var(--accent)', 'none', 'none']
 };
-function applyTheme(t) {
+function applyTheme(t, remember) {
   t = cleanTheme(t);
-  const root = document.documentElement, s = root.style;
-  COLOR_KEYS.forEach(k => s.setProperty('--' + k, t[k]));
-  s.setProperty('--on-accent', textOn(t.accent));
-  s.setProperty('--on-accent2', textOn(t.accent2));
-  s.setProperty('--font-head', "'" + t.headFont + "'," + FONTS[t.headFont][1]);
-  s.setProperty('--font-body', "'" + t.bodyFont + "'," + FONTS[t.bodyFont][1]);
-  s.setProperty('--radius', t.radius + 'px');
-  s.setProperty('--bw', t.bw + 'px');
+  const root = document.documentElement, s = root.style, vars = {};
+  COLOR_KEYS.forEach(k => { vars['--' + k] = t[k]; });
+  vars['--on-accent'] = textOn(t.accent);
+  vars['--on-accent2'] = textOn(t.accent2);
+  vars['--font-head'] = "'" + t.headFont + "'," + FONTS[t.headFont][1];
+  vars['--font-body'] = "'" + t.bodyFont + "'," + FONTS[t.bodyFont][1];
+  vars['--radius'] = t.radius + 'px';
+  vars['--bw'] = t.bw + 'px';
   const sh = SHADOWS[t.shadow];
-  ['--sh-card', '--sh-card-hover', '--sh-btn', '--sh-btn-hover'].forEach((k, i) => s.setProperty(k, sh[i]));
+  ['--sh-card', '--sh-card-hover', '--sh-btn', '--sh-btn-hover'].forEach((k, i) => { vars[k] = sh[i]; });
+  Object.keys(vars).forEach(k => s.setProperty(k, vars[k]));
   root.setAttribute('data-shadow', t.shadow);
   root.setAttribute('data-pattern', t.pattern);
   const fams = [t.headFont, t.bodyFont, 'JetBrains Mono'].filter((f, i, a) => a.indexOf(f) === i).map(f => 'family=' + FONTS[f][0]).join('&');
   const href = 'https://fonts.googleapis.com/css2?' + fams + '&display=swap';
   if ($('fontLink').href !== href) $('fontLink').href = href;
+  root.classList.remove('theme-wait');
+  if (remember) {
+    try { localStorage.setItem('pf_theme', JSON.stringify({ vars: vars, shadow: t.shadow, pattern: t.pattern, href: href })); } catch (e) { /* storage off: fine */ }
+  }
   const meta = document.querySelector('meta[name=theme-color]') || document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'theme-color' }));
   meta.content = t.bg;
   renderPhoto(t);
@@ -720,9 +745,10 @@ async function loadData() {
     const res = await fetch('data.json?v=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     data = await res.json();
-    applyTheme(data.theme);
+    applyTheme(data.theme, true);
     renderAll();
   } catch (e) {
+    document.documentElement.classList.remove('theme-wait');
     $('projects-grid').innerHTML = '<p class="danger">Could not load data.json (' + esc(e.message) + ').</p>';
   }
 }
@@ -1050,13 +1076,16 @@ function readFile(file) {
 function imageExt(file) {
   return { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type] || '';
 }
-async function uploadImage(file, baseName, message) {
-  const ext = imageExt(file);
-  if (!ext) throw new Error('Please choose a JPG, PNG or WEBP picture');
+/* Pictures are stored in Supabase Storage (not in GitHub). Returns the picture's link. */
+async function uploadImage(file, baseName) {
+  if (!imageExt(file)) throw new Error('Please choose a JPG, PNG or WEBP picture');
   if (file.size > MAX_IMG) throw new Error('Picture is bigger than 2 MB. Please make it smaller.');
-  const path = 'images/' + baseName + '-' + Date.now() + '.' + ext;
-  await saveFile(path, bytesToB64(await readFile(file)), message);
-  return path;
+  const out = await callAdmin({ action: 'upload_image', name: baseName, type: file.type, content: bytesToB64(await readFile(file)) });
+  return out.url;
+}
+/* Remove an old picture from Supabase Storage once nothing uses it any more. */
+function removeImage(url) {
+  if (url && String(url).indexOf(IMG_STORE) === 0) callAdmin({ action: 'delete_image', url: url }).catch(() => {});
 }
 function slug(s) { return String(s || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'project'; }
 
@@ -1148,14 +1177,17 @@ async function saveProject() {
   try {
     if (file) {
       busy(true);
-      try { p.image = await uploadImage(file, slug(name), 'Add picture for ' + name); }
+      try { p.image = await uploadImage(file, slug(name)); }
       catch (e) { toast('✗ ' + e.message, 'error'); return; }
       finally { busy(false); }
     }
     data.projects = data.projects || [];
     if (i >= 0) data.projects[i] = p; else data.projects.unshift(p);
     renderProjects();
-    if (await saveData((i >= 0 ? 'Update' : 'Add') + ' project: ' + name)) closeModal('projectModal');
+    if (await saveData((i >= 0 ? 'Update' : 'Add') + ' project: ' + name)) {
+      if (old.image && old.image !== p.image) removeImage(old.image);
+      closeModal('projectModal');
+    }
   } finally {
     $('projSaveBtn').disabled = false;
   }
@@ -1165,7 +1197,7 @@ async function deleteProject(i) {
   if (!confirm('Delete "' + p.name + '" from the portfolio?')) return;
   data.projects.splice(i, 1);
   renderProjects();
-  await saveData('Delete project: ' + p.name);
+  if (await saveData('Delete project: ' + p.name)) removeImage(p.image);
 }
 async function moveProject(i, dir) {
   const j = i + dir;
@@ -1234,7 +1266,7 @@ function cancelFormat() {
 }
 async function saveFormat() {
   data.theme = readFormat();
-  applyTheme(data.theme);
+  applyTheme(data.theme, true);
   if (await saveData('Update format')) { themeBefore = null; closeModal('formatModal'); }
 }
 
@@ -1243,15 +1275,13 @@ async function uploadPhoto(input) {
   const f = input.files[0];
   input.value = '';
   if (!f) return;
-  const ext = imageExt(f);
-  if (!ext) { toast('✗ Please choose a JPG, PNG or WEBP picture', 'error'); return; }
+  if (!imageExt(f)) { toast('✗ Please choose a JPG, PNG or WEBP picture', 'error'); return; }
   if (f.size > MAX_IMG) { toast('✗ Picture is bigger than 2 MB', 'error'); return; }
   busy(true);
+  const old = data.photo;
   try {
-    const path = 'profile.' + ext;
-    await saveFile(path, bytesToB64(await readFile(f)), 'Update profile photo');
-    data.photo = path;
-    data.photoV = Date.now();
+    data.photo = await uploadImage(f, 'profile');
+    delete data.photoV;
     renderPhoto();
   } catch (e) {
     toast('✗ ' + e.message, 'error');
@@ -1259,7 +1289,7 @@ async function uploadPhoto(input) {
     return;
   }
   busy(false);
-  await saveData('Use new profile photo');
+  if (await saveData('Use new profile photo')) removeImage(old);
 }
 async function uploadResume(input) {
   const f = input.files[0];

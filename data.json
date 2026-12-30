@@ -3,9 +3,8 @@
   "hero": {
     "badge": "Open to DevOps & Cloud roles",
     "title": "DevOps Engineer (Fresher)",
-    "desc": "B.Tech IT graduate (2026) with 4 months of hands-on AWS DevOps training. I build CI/CD pipelines with Jenkins, run apps in Docker and Kubernetes, and automate server setup with Ansible.",
-    "summary": "I like making builds and deployments run by themselves. My own project, Deploy Doctor, reads failed Jenkins builds and tells you why they failed.",
-    "terminal": "git commit -m \"learning something new every day\""
+    "desc": "B.Tech IT graduate (2026) with hands-on AWS DevOps training. I build CI/CD pipelines with Jenkins, deploy with Docker, Kubernetes and Ansible, and I built Deploy Doctor, a Python tool that explains failed Jenkins builds.",
+    "terminal": "git push origin main && echo \"learning every day\""
   },
   "stats": [
     {
@@ -17,7 +16,7 @@
       "label": "Tools & Tech"
     },
     {
-      "num": "4 months",
+      "num": "4 mo",
       "label": "AWS DevOps Training"
     }
   ],
@@ -28,8 +27,8 @@
       "After the training I built my own project, Deploy Doctor. It watches Jenkins, reads the log of every failed build and sends the cause and the fix to Telegram.",
       "Right now I am improving my Python and shell scripting, and I am looking for an entry-level DevOps or Cloud role where I can learn and contribute."
     ],
-    "location": "Machilipatnam, India",
-    "education": "B.Tech IT, 2026 Dhanekula Institute Of Engineering And Technology, Vijayawada. CGPA 7.85",
+    "location": "Hyderabad, India",
+    "education": "B.Tech IT, 2026 · CGPA 7.85",
     "status": "Open to Work ✓"
   },
   "links": {
@@ -103,7 +102,7 @@
       "name": "Deploy Doctor – Jenkins Build Failure Assistant",
       "badge": "Own project",
       "featured": true,
-      "desc": "A Python tool that watches Jenkins. When a build fails, it reads the console log, matches it against 10 rules for common errors (Maven, port in use, permissions, memory, disk, Docker, Git) and sends the cause, the error line and the fix to Telegram. Every failure is saved in SQLite so you get only one alert per build, and a Flask dashboard shows the history. Tested with pytest.",
+      "desc": "When a Jenkins build fails, Deploy Doctor reads the console log, finds the cause using 10 rules for common errors (Maven, port in use, permissions, memory, disk, Docker, Git) and sends the problem, the error line and the fix to Telegram. It checks Jenkins every 30 seconds through the REST API, saves every failure in SQLite so the same build never alerts twice, and shows the history on a Flask dashboard. Covered by 9 pytest tests.",
       "tags": [
         "Python",
         "Jenkins REST API",
@@ -119,7 +118,7 @@
       "name": "CI/CD with Docker, Kubernetes and Jenkins",
       "badge": "Training",
       "featured": false,
-      "desc": "A Jenkins pipeline builds a Java app with Maven, packs it into a Docker image, pushes it to Docker Hub and deploys it to a Kubernetes cluster using a Helm chart.",
+      "desc": "A Jenkins pipeline builds a Java app with Maven, packs it into a Docker image with Tomcat, pushes it to Docker Hub and deploys it to Kubernetes with Helm. Rolling updates keep the app up during a release, and an HPA scales pods with CPU load.",
       "tags": [
         "Jenkins",
         "Docker",
@@ -133,7 +132,7 @@
       "name": "VM Deployment with Jenkins and Ansible",
       "badge": "Training",
       "featured": false,
-      "desc": "Jenkins builds the WAR file, then an Ansible playbook installs Java and Tomcat on Linux servers and deploys the app, so every server is set up the same way.",
+      "desc": "Jenkins builds the WAR file and Ansible roles install Java and Tomcat and deploy the app to 3 Linux VMs, one server at a time, so every server is set up the same way.",
       "tags": [
         "Jenkins",
         "Ansible",
@@ -147,7 +146,7 @@
       "name": "Jenkins Scripted Pipeline",
       "badge": "Training",
       "featured": false,
-      "desc": "A scripted Jenkinsfile that runs the Maven build and tests, checks code quality with SonarQube, stores the build in JFrog Artifactory and deploys it to Tomcat.",
+      "desc": "Every Git commit triggers the pipeline through a GitHub webhook: Maven build and tests, SonarQube analysis with a quality gate, upload to JFrog Artifactory and deployment to Tomcat.",
       "tags": [
         "Jenkins",
         "Maven",
@@ -162,7 +161,7 @@
       "name": "Manual DevOps Setup",
       "badge": "Training",
       "featured": false,
-      "desc": "The same flow done step by step by hand to learn each tool: build with Maven, scan with SonarQube, store in JFrog Artifactory and deploy to Tomcat.",
+      "desc": "A Java web app taken through the full flow by hand: built with Maven, checked with SonarQube, stored in JFrog Artifactory and deployed to Tomcat.",
       "tags": [
         "Maven",
         "SonarQube",
@@ -173,7 +172,7 @@
     }
   ],
   "photo": "profile.jpg",
-  "photoV": 1798623557919,
+  "photoV": 1,
   "training": {
     "title": "AWS DevOps Training and Internship",
     "org": "SRISH Software Technologies LLP, Hyderabad",
@@ -185,19 +184,14 @@
     ]
   },
   "theme": {
-    "showPhoto": false,
-    "bg": "#ffffff",
-    "card": "#f4f4f4",
-    "ink": "#161616",
-    "muted": "#525252",
-    "line": "#e0e0e0",
-    "accent": "#0f62fe",
-    "accent2": "#e5f0ff",
-    "headFont": "Inter",
+    "bg": "#f6ecd9",
+    "card": "#fff7ed",
+    "ink": "#3b1d0e",
+    "muted": "#5b3a24",
+    "accent": "#c2410c",
+    "accent2": "#facc15",
+    "headFont": "Fraunces",
     "bodyFont": "DM Sans",
-    "radius": 20,
-    "shadow": "soft",
-    "bw": 1,
-    "pattern": "dots"
+    "showPhoto": true
   }
 }
