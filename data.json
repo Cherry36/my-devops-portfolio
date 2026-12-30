@@ -147,7 +147,7 @@
       "name": "Jenkins Scripted Pipeline",
       "badge": "Training",
       "featured": false,
-      "desc": "Every Git commit triggers the pipeline through a GitHub webhook: Maven build and tests, SonarQube analysis with a quality gate, upload to JFrog Artifactory and deployment to Tomcat.",
+      "desc": "A scripted Jenkinsfile that runs the Maven build and tests, checks code quality with SonarQube, stores the build in JFrog Artifactory and deploys it to Tomcat.",
       "tags": [
         "Jenkins",
         "Maven",
