@@ -362,6 +362,7 @@ html.js .reveal.in{opacity:1;transform:none;}
   <span><i class="fas fa-shield-halved"></i> Admin</span>
   <button onclick="openMessages()"><i class="fas fa-envelope"></i> Messages <span class="count" id="msgCount" hidden></span></button>
   <button onclick="openEditFormat()"><i class="fas fa-palette"></i> Edit format</button>
+  <button onclick="openSettings()"><i class="fas fa-gear"></i> Settings</button>
   <label><i class="fas fa-user"></i> Upload photo<input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadPhoto(this)"/></label>
   <label><i class="fas fa-file-arrow-up"></i> Upload resume PDF<input type="file" id="resumeFile" accept="application/pdf" hidden onchange="uploadResume(this)"/></label>
   <button onclick="logout()"><i class="fas fa-right-from-bracket"></i> Logout</button>
@@ -373,24 +374,66 @@ html.js .reveal.in{opacity:1;transform:none;}
 <div class="modal-overlay" id="loginModal">
   <div class="modal" style="max-width:520px;" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
     <button class="modal-close" onclick="closeModal('loginModal')" aria-label="Close"><i class="fas fa-times"></i></button>
-    <div class="modal-title" id="loginTitle">Admin Login</div>
-    <div class="modal-sub">Portfolio owner only</div>
-    <div class="form-group"><label for="tokenInput">GitHub token</label><input type="password" id="tokenInput" placeholder="github_pat_..." autocomplete="off"/></div>
-    <div id="loginError" class="danger" style="font-weight:700;font-size:.85rem;margin-bottom:8px;display:none;"></div>
-    <div class="modal-actions">
-      <button class="btn btn-primary" onclick="login()" id="loginBtn"><i class="fas fa-unlock"></i>Login</button>
-      <button class="btn" onclick="closeModal('loginModal')">Cancel</button>
+    <div id="loginView">
+      <div class="modal-title" id="loginTitle">Admin Login</div>
+      <div class="modal-sub">Portfolio owner only</div>
+      <form onsubmit="event.preventDefault();login();">
+        <div class="form-group"><label for="pwInput">Password</label><input type="password" id="pwInput" autocomplete="current-password"/></div>
+        <div id="loginError" class="danger" style="font-weight:700;font-size:.85rem;margin-bottom:8px;display:none;"></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" id="loginBtn"><i class="fas fa-unlock"></i>Login</button>
+          <button type="button" class="btn" onclick="closeModal('loginModal')">Cancel</button>
+        </div>
+      </form>
+      <p style="margin-top:18px;font-size:.88rem;"><a href="#" onclick="event.preventDefault();showSetup(false);">Forgot password? Set a new one</a></p>
     </div>
-    <details style="margin-top:18px;color:var(--muted);font-size:.88rem;">
-      <summary style="cursor:pointer;color:var(--accent);font-weight:700;">How to get a token (one time)</summary>
-      <ol style="margin:10px 0 0 18px;">
-        <li>GitHub → your photo → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
-        <li>Repository access: <b>Only select repositories</b> → <code>my-devops-portfolio</code>.</li>
-        <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
-        <li><b>Generate token</b>, copy it, paste it here. Keep it safe like a password.</li>
-      </ol>
-      <p style="margin-top:8px;">The token is never saved in the website code. It stays only in this browser tab and is forgotten when you log out or close the tab.</p>
-    </details>
+    <div id="setupView" hidden>
+      <div class="modal-title">Set up password</div>
+      <div class="modal-sub" id="setupSub">One time only. After this you log in with your password.</div>
+      <form onsubmit="event.preventDefault();setupPassword();">
+        <div class="form-group"><label for="setupToken">GitHub token (proves you are the owner; it is saved encrypted on the server)</label><input type="password" id="setupToken" placeholder="github_pat_..." autocomplete="off"/></div>
+        <div class="form-group"><label for="setupPw">New password (at least 8 characters)</label><input type="password" id="setupPw" autocomplete="new-password"/></div>
+        <div class="form-group"><label for="setupPw2">Type the password again</label><input type="password" id="setupPw2" autocomplete="new-password"/></div>
+        <div id="setupError" class="danger" style="font-weight:700;font-size:.85rem;margin-bottom:8px;display:none;"></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" id="setupBtn"><i class="fas fa-key"></i>Save password</button>
+          <button type="button" class="btn" id="setupBack" onclick="showLogin()">Back to login</button>
+        </div>
+      </form>
+      <details style="margin-top:18px;color:var(--muted);font-size:.88rem;">
+        <summary style="cursor:pointer;color:var(--accent);font-weight:700;">How to get a GitHub token</summary>
+        <ol style="margin:10px 0 0 18px;">
+          <li>GitHub → your photo → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+          <li>Repository access: <b>Only select repositories</b> → <code>my-devops-portfolio</code>.</li>
+          <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+          <li><b>Generate token</b>, copy it and paste it here.</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SETTINGS (admin only) ══════════ -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal" style="max-width:560px;" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <button class="modal-close" onclick="closeModal('settingsModal')" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="modal-title" id="setTitle">Settings</div>
+    <div class="modal-sub">Change your password, or put in a new GitHub token when the old one expires.</div>
+    <div class="fm-h">Change password</div>
+    <form onsubmit="event.preventDefault();changePassword();">
+      <div class="form-group"><label for="cpCurrent">Current password</label><input type="password" id="cpCurrent" autocomplete="current-password"/></div>
+      <div class="form-row">
+        <div class="form-group"><label for="cpNew">New password</label><input type="password" id="cpNew" autocomplete="new-password"/></div>
+        <div class="form-group"><label for="cpNew2">New password again</label><input type="password" id="cpNew2" autocomplete="new-password"/></div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-small" id="cpBtn"><i class="fas fa-key"></i>Change password</button>
+    </form>
+    <div class="fm-h" style="margin-top:26px;">New GitHub token</div>
+    <form onsubmit="event.preventDefault();updateToken();">
+      <div class="form-group"><label for="utToken">New GitHub token</label><input type="password" id="utToken" placeholder="github_pat_..." autocomplete="off"/></div>
+      <div class="form-group"><label for="utCurrent">Your password</label><input type="password" id="utCurrent" autocomplete="current-password"/></div>
+      <button type="submit" class="btn btn-small" id="utBtn"><i class="fab fa-github"></i>Save new token</button>
+    </form>
   </div>
 </div>
 
@@ -533,11 +576,11 @@ html.js .reveal.in{opacity:1;transform:none;}
 'use strict';
 
 /* Where the content lives. No passwords or keys are stored here. */
-const REPO = { owner: 'Cherry36', name: 'my-devops-portfolio', branch: 'main' };
-const API = 'https://api.github.com';
 const MAX_IMG = 2 * 1024 * 1024;
-/* Contact messages are stored by this Supabase function. Only the owner's GitHub token can read them. */
+/* Server functions (Supabase). Visitors send messages to MSG_API. The owner logs in with a password
+   through ADMIN_API, which keeps the GitHub token encrypted and saves files to GitHub. */
 const MSG_API = 'https://yvxunyoaniyucppjumqp.supabase.co/functions/v1/portfolio-messages';
+const ADMIN_API = 'https://yvxunyoaniyucppjumqp.supabase.co/functions/v1/portfolio-admin';
 
 const FONTS = {
   'Fraunces': ['Fraunces:opsz,wght@9..144,600;9..144,800', 'serif'],
@@ -589,7 +632,8 @@ const DEFAULT_THEME = Object.assign({ showPhoto: true }, TEMPLATES[5].t);
 const DEFAULT_SUMMARY = 'I am a DevOps fresher who likes to automate things. I build CI/CD pipelines with Jenkins, Docker and Kubernetes on AWS, and I made Deploy Doctor to explain failed Jenkins builds.';
 
 let data = null;
-let token = sessionStorage.getItem('gh_token') || '';
+let session = sessionStorage.getItem('pf_session') || '';
+sessionStorage.removeItem('gh_token');
 let themeBefore = null;
 
 /* ───────── helpers ───────── */
@@ -764,15 +808,23 @@ function renderPhoto(t) {
 }
 
 /* ───────── contact form ───────── */
-async function callMessages(payload, withToken) {
+async function callApi(url, payload, withSession) {
   const headers = { 'Content-Type': 'application/json' };
-  if (withToken) headers['x-github-token'] = token;
-  const res = await fetch(MSG_API, { method: 'POST', headers: headers, body: JSON.stringify(payload) });
+  if (withSession) headers['x-admin-session'] = session;
+  let res;
+  try { res = await fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(payload) }); }
+  catch (e) { throw new Error('No connection to the server. Check your internet and try again.'); }
   let out = {};
   try { out = await res.json(); } catch (e) { /* empty */ }
+  if (withSession && res.status === 401 && payload.action !== 'change_password' && payload.action !== 'update_token') {
+    endSession();
+    throw new Error('Your login ended. Please log in again.');
+  }
   if (!res.ok) throw new Error(out.error || ('HTTP ' + res.status));
   return out;
 }
+function callMessages(payload) { return callApi(MSG_API, payload, false); }
+function callAdmin(payload) { return callApi(ADMIN_API, payload, true); }
 async function sendMessage(e) {
   e.preventDefault();
   const name = $('cf-name').value.trim(), contact = $('cf-contact').value.trim(), msg = $('cf-msg').value.trim();
@@ -825,10 +877,10 @@ function renderMessages() {
   ).join('');
 }
 async function loadMessages(show) {
-  if (!token) return;
+  if (!session) return;
   if (show) $('msgList').innerHTML = '<p class="hint">Loading…</p>';
   try {
-    messages = (await callMessages({ action: 'list' }, true)).messages || [];
+    messages = (await callAdmin({ action: 'list' })).messages || [];
     renderMessages();
   } catch (e) {
     $('msgList').innerHTML = '<p class="danger">✗ Could not load messages: ' + esc(e.message) + '</p>';
@@ -837,7 +889,7 @@ async function loadMessages(show) {
 function openMessages() { openModal('messagesModal'); loadMessages(true); }
 async function markMessage(id, read) {
   try {
-    await callMessages({ action: 'mark', id: id, read: read }, true);
+    await callAdmin({ action: 'mark', id: id, read: read });
     messages.forEach(m => { if (m.id === id) m.read = read; });
     renderMessages();
   } catch (e) { toast('✗ ' + e.message, 'error'); }
@@ -845,7 +897,7 @@ async function markMessage(id, read) {
 async function deleteMessage(id) {
   if (!confirm('Delete this message? It cannot be brought back.')) return;
   try {
-    await callMessages({ action: 'delete', id: id }, true);
+    await callAdmin({ action: 'delete', id: id });
     messages = messages.filter(m => m.id !== id);
     renderMessages();
     toast('Message deleted', 'info');
@@ -853,53 +905,113 @@ async function deleteMessage(id) {
 }
 
 /* ───────── admin: login ───────── */
-function ghHeaders() {
-  return { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+function showLogin() {
+  $('setupView').hidden = true; $('loginView').hidden = false;
+  $('loginError').style.display = 'none'; $('pwInput').value = '';
+  setTimeout(() => $('pwInput').focus(), 100);
 }
-function openAdmin() {
+function showSetup(first) {
+  $('loginView').hidden = true; $('setupView').hidden = false;
+  $('setupSub').textContent = first ? 'One time only. After this you log in with your password.' : 'Use your GitHub token to set a new password.';
+  $('setupBack').hidden = !!first;
+  $('setupError').style.display = 'none';
+  ['setupToken', 'setupPw', 'setupPw2'].forEach(id => { $(id).value = ''; });
+  setTimeout(() => $('setupToken').focus(), 100);
+}
+async function openAdmin() {
   if (document.body.classList.contains('admin-mode')) { toast('You are already logged in as admin.', 'info'); return; }
-  $('loginError').style.display = 'none';
-  $('tokenInput').value = '';
+  showLogin();
   openModal('loginModal');
-  setTimeout(() => $('tokenInput').focus(), 100);
-}
-async function login() {
-  const t = $('tokenInput').value.trim();
-  const err = $('loginError');
-  if (!t) { err.textContent = '✗ Paste your GitHub token.'; err.style.display = 'block'; return; }
-  $('loginBtn').disabled = true;
-  busy(true);
   try {
-    token = t;
-    const me = await fetch(API + '/user', { headers: ghHeaders() });
-    if (me.status === 401) throw new Error('Token is wrong or expired.');
-    if (!me.ok || String((await me.json()).login || '').toLowerCase() !== REPO.owner.toLowerCase()) throw new Error('This token does not belong to the portfolio owner.');
-    const res = await fetch(API + '/repos/' + REPO.owner + '/' + REPO.name, { headers: ghHeaders() });
-    if (res.status === 401) throw new Error('Token is wrong or expired.');
-    if (!res.ok) throw new Error('This token cannot open the portfolio repo (HTTP ' + res.status + ').');
-    const repo = await res.json();
-    if (!repo.permissions || !repo.permissions.push) throw new Error('Token has no write access. Give it "Contents: Read and write".');
-    sessionStorage.setItem('gh_token', token);
-    enterAdmin();
-    closeModal('loginModal');
+    const st = await callApi(ADMIN_API, { action: 'status' }, false);
+    if (!st.passwordSet) showSetup(true);
+  } catch (e) { /* the login form still works or shows the error */ }
+}
+function startSession(s) {
+  session = s;
+  sessionStorage.setItem('pf_session', s);
+  enterAdmin();
+  closeModal('loginModal');
+}
+function formError(id, msg) { const el = $(id); el.textContent = '✗ ' + msg; el.style.display = 'block'; }
+async function login() {
+  const pw = $('pwInput').value;
+  if (!pw) { formError('loginError', 'Type your password.'); return; }
+  $('loginBtn').disabled = true; busy(true);
+  try {
+    const out = await callApi(ADMIN_API, { action: 'login', password: pw }, false);
+    $('pwInput').value = '';
+    startSession(out.session);
     toast('✓ Logged in as admin', 'success');
   } catch (e) {
-    token = '';
-    err.textContent = '✗ ' + e.message;
-    err.style.display = 'block';
+    formError('loginError', e.message);
   } finally {
-    $('loginBtn').disabled = false;
-    busy(false);
+    $('loginBtn').disabled = false; busy(false);
+  }
+}
+async function setupPassword() {
+  const t = $('setupToken').value.trim(), p1 = $('setupPw').value, p2 = $('setupPw2').value;
+  if (!t) { formError('setupError', 'Paste your GitHub token.'); return; }
+  if (p1.length < 8) { formError('setupError', 'Password must have at least 8 characters.'); return; }
+  if (p1 !== p2) { formError('setupError', 'The two passwords are not the same.'); return; }
+  $('setupBtn').disabled = true; busy(true);
+  try {
+    const out = await callApi(ADMIN_API, { action: 'setup', githubToken: t, password: p1 }, false);
+    ['setupToken', 'setupPw', 'setupPw2'].forEach(id => { $(id).value = ''; });
+    startSession(out.session);
+    toast('✓ Password saved. Next time just type your password.', 'success');
+  } catch (e) {
+    formError('setupError', e.message);
+  } finally {
+    $('setupBtn').disabled = false; busy(false);
+  }
+}
+function openSettings() {
+  ['cpCurrent', 'cpNew', 'cpNew2', 'utToken', 'utCurrent'].forEach(id => { $(id).value = ''; });
+  openModal('settingsModal');
+}
+async function changePassword() {
+  const cur = $('cpCurrent').value, p1 = $('cpNew').value, p2 = $('cpNew2').value;
+  if (p1.length < 8) { toast('✗ New password must have at least 8 characters.', 'error'); return; }
+  if (p1 !== p2) { toast('✗ The two new passwords are not the same.', 'error'); return; }
+  $('cpBtn').disabled = true; busy(true);
+  try {
+    const out = await callAdmin({ action: 'change_password', current: cur, password: p1 });
+    session = out.session;
+    sessionStorage.setItem('pf_session', session);
+    ['cpCurrent', 'cpNew', 'cpNew2'].forEach(id => { $(id).value = ''; });
+    toast('✓ Password changed', 'success');
+  } catch (e) {
+    toast('✗ ' + e.message, 'error');
+  } finally {
+    $('cpBtn').disabled = false; busy(false);
+  }
+}
+async function updateToken() {
+  const t = $('utToken').value.trim(), cur = $('utCurrent').value;
+  if (!t) { toast('✗ Paste the new GitHub token.', 'error'); return; }
+  $('utBtn').disabled = true; busy(true);
+  try {
+    await callAdmin({ action: 'update_token', current: cur, githubToken: t });
+    ['utToken', 'utCurrent'].forEach(id => { $(id).value = ''; });
+    toast('✓ New GitHub token saved', 'success');
+  } catch (e) {
+    toast('✗ ' + e.message, 'error');
+  } finally {
+    $('utBtn').disabled = false; busy(false);
   }
 }
 function enterAdmin() { document.body.classList.add('admin-mode'); loadMessages(false); }
-function logout() {
-  token = '';
-  sessionStorage.removeItem('gh_token');
+function endSession() {
+  session = '';
+  sessionStorage.removeItem('pf_session');
   document.body.classList.remove('admin-mode');
   messages = [];
   setCount();
-  closeModal('messagesModal');
+  ['messagesModal', 'settingsModal', 'formatModal', 'profileModal', 'skillsModal', 'projectModal'].forEach(closeModal);
+}
+function logout() {
+  endSession();
   toast('Logged out', 'info');
 }
 
@@ -910,23 +1022,8 @@ function bytesToB64(bytes) {
   for (let i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
   return btoa(bin);
 }
-function saveError(status, path) {
-  if (status === 403) return 'Not saved: this token cannot write. On GitHub open the token, set Repository permissions → Contents → Read and write, save, then log out and log in here again.';
-  if (status === 404) return 'Not saved: this token cannot see the my-devops-portfolio repo. Give the token access to that repo.';
-  if (status === 409 || status === 422) return 'Not saved: ' + path + ' changed on GitHub at the same time. Refresh the page and try again.';
-  return 'Not saved (GitHub answered HTTP ' + status + '). Try again in a minute.';
-}
 async function saveFile(path, b64, message) {
-  const url = API + '/repos/' + REPO.owner + '/' + REPO.name + '/contents/' + path;
-  let sha;
-  const cur = await fetch(url + '?ref=' + REPO.branch, { headers: ghHeaders(), cache: 'no-store' });
-  if (cur.ok) sha = (await cur.json()).sha;
-  else if (cur.status !== 404) throw new Error(saveError(cur.status, path));
-  const body = { message: message, content: b64, branch: REPO.branch };
-  if (sha) body.sha = sha;
-  const res = await fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders()), body: JSON.stringify(body) });
-  if (res.status === 401) { logout(); throw new Error('Token expired. Please log in again.'); }
-  if (!res.ok) throw new Error(saveError(res.status, path));
+  await callAdmin({ action: 'save', path: path, content: b64, message: message });
 }
 async function saveData(message) {
   busy(true);
@@ -1169,6 +1266,7 @@ async function uploadResume(input) {
   input.value = '';
   if (!f) return;
   if (f.type !== 'application/pdf') { toast('✗ Please choose a PDF file', 'error'); return; }
+  if (f.size > 2.5 * 1024 * 1024) { toast('✗ PDF is bigger than 2.5 MB. Please make it smaller.', 'error'); return; }
   busy(true);
   try {
     await saveFile('resume.pdf', bytesToB64(await readFile(f)), 'Update resume');
@@ -1198,7 +1296,6 @@ document.addEventListener('DOMContentLoaded', () => {
   rm.addEventListener('click', () => setMenu(false));
   document.addEventListener('click', e => { if (!rm.hidden && !rm.contains(e.target)) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !rm.hidden) { setMenu(false); rb.focus(); } });
-  $('tokenInput').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
   ['bg', 'card', 'ink', 'muted', 'line', 'accent', 'accent2', 'head', 'body', 'radius', 'shadow', 'bw', 'pattern', 'photo']
     .forEach(k => $('f-' + k).addEventListener('input', previewFormat));
   document.addEventListener('keydown', e => {
@@ -1212,7 +1309,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
-  if (token) enterAdmin();
+  if (session) enterAdmin();
   loadData();
 });
 </script>
