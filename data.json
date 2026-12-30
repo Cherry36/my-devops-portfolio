@@ -185,18 +185,18 @@
   },
   "theme": {
     "showPhoto": false,
-    "bg": "#0c0a09",
-    "card": "#1c1917",
-    "ink": "#f5f5f4",
-    "muted": "#d6d3d1",
-    "line": "#57472a",
-    "accent": "#e5c76b",
-    "accent2": "#e5c76b",
-    "headFont": "Cormorant Garamond",
-    "bodyFont": "Manrope",
-    "radius": 14,
-    "shadow": "none",
+    "bg": "#ffffff",
+    "card": "#f4f4f4",
+    "ink": "#161616",
+    "muted": "#525252",
+    "line": "#e0e0e0",
+    "accent": "#0f62fe",
+    "accent2": "#e5f0ff",
+    "headFont": "Inter",
+    "bodyFont": "DM Sans",
+    "radius": 20,
+    "shadow": "soft",
     "bw": 1,
-    "pattern": "stars"
+    "pattern": "dots"
   }
 }
