@@ -3,9 +3,9 @@
   "hero": {
     "badge": "Open to DevOps & Cloud roles",
     "title": "DevOps Engineer (Fresher)",
-    "desc": "B.Tech IT graduate (2026) with hands-on AWS DevOps training. I build CI/CD pipelines with Jenkins, deploy with Docker, Kubernetes and Ansible, and I built Deploy Doctor, a Python tool that explains failed Jenkins builds.",
-    "summary": "I am a DevOps fresher who likes to automate things. I build CI/CD pipelines with Jenkins, Docker and Kubernetes on AWS, and I made Deploy Doctor to explain failed Jenkins builds.",
-    "terminal": "git push origin main && echo \"learning every day\""
+    "desc": "B.Tech IT graduate (2026) with 4 months of hands-on AWS DevOps training. I build CI/CD pipelines with Jenkins, run apps in Docker and Kubernetes, and automate server setup with Ansible.",
+    "summary": "I like making builds and deployments run by themselves. My own project, Deploy Doctor, reads failed Jenkins builds and tells you why they failed.",
+    "terminal": "git commit -m \"learning something new every day\""
   },
   "stats": [
     {
@@ -29,7 +29,7 @@
       "Right now I am improving my Python and shell scripting, and I am looking for an entry-level DevOps or Cloud role where I can learn and contribute."
     ],
     "location": "Machilipatnam, India",
-    "education": "B.Tech IT, 2026 · CGPA 7.85",
+    "education": "B.Tech IT, 2026 Dhanekula Institute Of Engineering And Technology, Vijayawada. CGPA 7.85",
     "status": "Open to Work ✓"
   },
   "links": {
