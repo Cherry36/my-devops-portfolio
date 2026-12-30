@@ -149,6 +149,18 @@ body.admin-mode .proj-actions{display:flex !important;}
 .form-row{display:flex;gap:12px;flex-wrap:wrap;}
 .form-row .form-group{flex:1;min-width:140px;}
 .hint{font-size:.8rem;color:var(--muted);}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font-size:.7rem;}
+.count[hidden]{display:none;}
+.msg{border:1.5px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:min(var(--radius),12px);padding:14px 16px;margin-bottom:12px;background:var(--bg);}
+.msg.unread{border-color:var(--accent);border-width:2px;}
+.msg-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+.msg-name{font-weight:700;}
+.msg-new{font-size:.7rem;font-weight:700;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:1px 7px;margin-left:6px;}
+.msg-date{font-size:.8rem;color:var(--muted);}
+.msg-contact{font-size:.88rem;margin-bottom:8px;overflow-wrap:anywhere;}
+.msg-text{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:10px;}
+.msg-actions{display:flex;gap:8px;flex-wrap:wrap;}
 
 footer{text-align:center;padding:30px 20px;border-top:var(--bw) solid var(--line);font-weight:500;color:var(--muted);}
 footer b{color:var(--ink);}
@@ -331,10 +343,14 @@ html.js .reveal.in{opacity:1;transform:none;}
     <div id="contact-list"></div>
     <div class="card contact-form">
       <h3>Send a Message</h3>
-      <div class="form-group"><label for="cf-name">Your name</label><input type="text" id="cf-name" placeholder="Your name"/></div>
-      <div class="form-group"><label for="cf-msg">Message</label><textarea id="cf-msg" placeholder="I'd like to discuss an opportunity..."></textarea></div>
-      <button class="btn btn-primary" onclick="sendMail()" style="width:100%;justify-content:center;"><i class="fas fa-paper-plane" aria-hidden="true"></i>Send Message</button>
-      <p class="hint" style="margin-top:10px;">Opens your email app with the message filled in.</p>
+      <form id="contactForm" novalidate>
+        <div class="form-group"><label for="cf-name">Your name *</label><input type="text" id="cf-name" maxlength="100" autocomplete="name" required/></div>
+        <div class="form-group"><label for="cf-contact">Your email or phone (so I can reply)</label><input type="text" id="cf-contact" maxlength="150" autocomplete="email"/></div>
+        <div class="form-group"><label for="cf-msg">Message *</label><textarea id="cf-msg" maxlength="2000" placeholder="I'd like to discuss an opportunity..." required></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="cf-website">Leave this empty</label><input type="text" id="cf-website" tabindex="-1" autocomplete="off"/></div>
+        <button type="submit" class="btn btn-primary" id="cfSend" style="width:100%;justify-content:center;"><i class="fas fa-paper-plane" aria-hidden="true"></i>Send Message</button>
+        <p class="hint" id="cf-status" role="status" aria-live="polite" style="margin-top:10px;">Your message comes straight to me.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -344,6 +360,7 @@ html.js .reveal.in{opacity:1;transform:none;}
 <!-- ══════════ ADMIN BAR ══════════ -->
 <div class="admin-bar" id="adminBar">
   <span><i class="fas fa-shield-halved"></i> Admin</span>
+  <button onclick="openMessages()"><i class="fas fa-envelope"></i> Messages <span class="count" id="msgCount" hidden></span></button>
   <button onclick="openEditFormat()"><i class="fas fa-palette"></i> Edit format</button>
   <label><i class="fas fa-user"></i> Upload photo<input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" hidden onchange="uploadPhoto(this)"/></label>
   <label><i class="fas fa-file-arrow-up"></i> Upload resume PDF<input type="file" id="resumeFile" accept="application/pdf" hidden onchange="uploadResume(this)"/></label>
@@ -405,6 +422,7 @@ html.js .reveal.in{opacity:1;transform:none;}
       <div class="form-group"><label for="p-status">Status</label><input id="p-status"/></div>
       <div class="form-group"><label for="p-email">Email</label><input id="p-email"/></div>
     </div>
+    <div class="form-group"><label for="p-phone">Mobile number (leave empty to hide)</label><input id="p-phone" inputmode="tel" placeholder="+91 98765 43210"/></div>
     <div class="form-row">
       <div class="form-group"><label for="p-linkedin">LinkedIn URL</label><input id="p-linkedin"/></div>
       <div class="form-group"><label for="p-github">GitHub URL</label><input id="p-github"/></div>
@@ -461,6 +479,17 @@ html.js .reveal.in{opacity:1;transform:none;}
   </div>
 </div>
 
+<!-- ══════════ MESSAGES (admin only) ══════════ -->
+<div class="modal-overlay" id="messagesModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="msgTitle">
+    <button class="modal-close" onclick="closeModal('messagesModal')" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="modal-title" id="msgTitle">Messages</div>
+    <div class="modal-sub">Messages people sent from the contact form. Only you can see them.</div>
+    <div class="modal-actions" style="margin:0 0 16px;"><button class="btn btn-small" onclick="loadMessages(true)"><i class="fas fa-rotate"></i>Refresh</button></div>
+    <div id="msgList"><p class="hint">Loading…</p></div>
+  </div>
+</div>
+
 <!-- ══════════ EDIT FORMAT ══════════ -->
 <div class="modal-overlay" id="formatModal">
   <div class="modal" style="max-width:760px;" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
@@ -507,6 +536,8 @@ html.js .reveal.in{opacity:1;transform:none;}
 const REPO = { owner: 'Cherry36', name: 'my-devops-portfolio', branch: 'main' };
 const API = 'https://api.github.com';
 const MAX_IMG = 2 * 1024 * 1024;
+/* Contact messages are stored by this Supabase function. Only the owner's GitHub token can read them. */
+const MSG_API = 'https://yvxunyoaniyucppjumqp.supabase.co/functions/v1/portfolio-messages';
 
 const FONTS = {
   'Fraunces': ['Fraunces:opsz,wght@9..144,600;9..144,800', 'serif'],
@@ -568,13 +599,14 @@ function esc(s) {
 }
 function safeUrl(u) {
   u = String(u || '').trim();
-  return /^(https?:\/\/|mailto:)/i.test(u) ? u : '#';
+  return /^(https?:\/\/|mailto:|tel:)/i.test(u) ? u : '#';
 }
 function safeImg(u) {
   u = String(u || '').trim();
   return /^images\/[\w.-]+$/.test(u) || /^profile\.(jpg|jpeg|png|webp)$/.test(u) || /^https:\/\//i.test(u) ? u : '';
 }
 function $(id) { return document.getElementById(id); }
+function telLink(p) { return String(p || '').replace(/[^\d+]/g, ''); }
 function openModal(id) { $(id).classList.add('open'); }
 function closeModal(id) { $(id).classList.remove('open'); }
 function toast(msg, type) {
@@ -673,6 +705,7 @@ function renderAll() {
     row('fas fa-user', 'Name', esc(data.name)) +
     row('fas fa-map-pin', 'Location', esc(a.location)) +
     row('fas fa-envelope', 'Email', '<a href="mailto:' + esc(l.email) + '">' + esc(l.email) + '</a>') +
+    (l.phone ? row('fas fa-phone', 'Mobile', '<a href="tel:' + esc(telLink(l.phone)) + '">' + esc(l.phone) + '</a>') : '') +
     row('fab fa-linkedin', 'LinkedIn', '<a href="' + esc(safeUrl(l.linkedin)) + '" target="_blank" rel="noopener">' + esc(shortLink(l.linkedin).replace('linkedin.com/in/', '')) + '</a>') +
     row('fab fa-github', 'GitHub', '<a href="' + esc(safeUrl(l.github)) + '" target="_blank" rel="noopener">' + esc(shortLink(l.github).replace('github.com/', '')) + '</a>') +
     row('fas fa-graduation-cap', 'Education', esc(a.education)) +
@@ -687,12 +720,13 @@ function renderAll() {
 
   $('contact-list').innerHTML =
     contactItem('fas fa-envelope', 'Email', 'mailto:' + l.email, l.email) +
+    (l.phone ? contactItem('fas fa-phone', 'Mobile', 'tel:' + telLink(l.phone), l.phone) : '') +
     contactItem('fab fa-linkedin', 'LinkedIn', l.linkedin, shortLink(l.linkedin)) +
     contactItem('fab fa-github', 'GitHub', l.github, shortLink(l.github));
 }
 
 function contactItem(icon, label, href, text) {
-  const target = String(href).indexOf('mailto:') === 0 ? '' : ' target="_blank" rel="noopener"';
+  const target = /^(mailto|tel):/.test(String(href)) ? '' : ' target="_blank" rel="noopener"';
   return '<a class="card lift contact-item" href="' + esc(safeUrl(href)) + '"' + target + '><div class="contact-icon"><i class="' + icon + '" aria-hidden="true"></i></div><div><div class="contact-label">' + label +
     '</div><div class="contact-val">' + esc(text) + '</div></div></a>';
 }
@@ -730,11 +764,92 @@ function renderPhoto(t) {
 }
 
 /* ───────── contact form ───────── */
-function sendMail() {
-  const name = $('cf-name').value.trim();
-  const msg = $('cf-msg').value.trim();
-  const subject = encodeURIComponent('Portfolio message' + (name ? ' from ' + name : ''));
-  window.location.href = 'mailto:' + (data ? data.links.email : '') + '?subject=' + subject + '&body=' + encodeURIComponent(msg);
+async function callMessages(payload, withToken) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (withToken) headers['x-github-token'] = token;
+  const res = await fetch(MSG_API, { method: 'POST', headers: headers, body: JSON.stringify(payload) });
+  let out = {};
+  try { out = await res.json(); } catch (e) { /* empty */ }
+  if (!res.ok) throw new Error(out.error || ('HTTP ' + res.status));
+  return out;
+}
+async function sendMessage(e) {
+  e.preventDefault();
+  const name = $('cf-name').value.trim(), contact = $('cf-contact').value.trim(), msg = $('cf-msg').value.trim();
+  const status = $('cf-status');
+  if (!name || !msg) { status.textContent = '✗ Please write your name and a message.'; status.style.color = '#dc2626'; return; }
+  $('cfSend').disabled = true;
+  status.style.color = '';
+  status.textContent = 'Sending…';
+  try {
+    await callMessages({ action: 'send', name: name, contact: contact, message: msg, website: $('cf-website').value });
+    $('contactForm').reset();
+    status.innerHTML = '✓ Thank you! Your message was sent. I will reply soon.';
+    status.style.color = '#16a34a';
+  } catch (err) {
+    const mail = data && data.links ? data.links.email : '';
+    status.innerHTML = '✗ ' + esc(err.message) + (mail ? ' You can also email me at <a href="mailto:' + esc(mail) + '">' + esc(mail) + '</a>.' : '');
+    status.style.color = '#dc2626';
+  } finally {
+    $('cfSend').disabled = false;
+  }
+}
+
+/* ───────── admin: messages ───────── */
+let messages = [];
+function setCount() {
+  const n = messages.filter(m => !m.read).length;
+  $('msgCount').textContent = n;
+  $('msgCount').hidden = n === 0;
+}
+function contactHtml(c) {
+  if (!c) return '<span class="hint">No email or phone given</span>';
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return '<a href="mailto:' + esc(c) + '">' + esc(c) + '</a>';
+  if (/^[+\d][\d\s()-]{6,}$/.test(c)) return '<a href="tel:' + esc(telLink(c)) + '">' + esc(c) + '</a>';
+  return esc(c);
+}
+function renderMessages() {
+  setCount();
+  if (!messages.length) { $('msgList').innerHTML = '<p class="hint">No messages yet.</p>'; return; }
+  $('msgList').innerHTML = messages.map(m =>
+    '<div class="msg' + (m.read ? '' : ' unread') + '">' +
+      '<div class="msg-head"><span class="msg-name">' + esc(m.name) + (m.read ? '' : '<span class="msg-new">NEW</span>') + '</span>' +
+      '<span class="msg-date">' + esc(new Date(m.created_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })) + '</span></div>' +
+      '<div class="msg-contact"><i class="fas fa-reply" aria-hidden="true"></i> ' + contactHtml(m.contact) + '</div>' +
+      '<div class="msg-text">' + esc(m.message) + '</div>' +
+      '<div class="msg-actions">' +
+        '<button class="btn btn-small" onclick="markMessage(' + Number(m.id) + ',' + (m.read ? 'false' : 'true') + ')"><i class="fas ' + (m.read ? 'fa-envelope' : 'fa-check') + '"></i>' + (m.read ? 'Mark as new' : 'Mark as read') + '</button>' +
+        '<button class="btn btn-small danger" onclick="deleteMessage(' + Number(m.id) + ')"><i class="fas fa-trash"></i>Delete</button>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+async function loadMessages(show) {
+  if (!token) return;
+  if (show) $('msgList').innerHTML = '<p class="hint">Loading…</p>';
+  try {
+    messages = (await callMessages({ action: 'list' }, true)).messages || [];
+    renderMessages();
+  } catch (e) {
+    $('msgList').innerHTML = '<p class="danger">✗ Could not load messages: ' + esc(e.message) + '</p>';
+  }
+}
+function openMessages() { openModal('messagesModal'); loadMessages(true); }
+async function markMessage(id, read) {
+  try {
+    await callMessages({ action: 'mark', id: id, read: read }, true);
+    messages.forEach(m => { if (m.id === id) m.read = read; });
+    renderMessages();
+  } catch (e) { toast('✗ ' + e.message, 'error'); }
+}
+async function deleteMessage(id) {
+  if (!confirm('Delete this message? It cannot be brought back.')) return;
+  try {
+    await callMessages({ action: 'delete', id: id }, true);
+    messages = messages.filter(m => m.id !== id);
+    renderMessages();
+    toast('Message deleted', 'info');
+  } catch (e) { toast('✗ ' + e.message, 'error'); }
 }
 
 /* ───────── admin: login ───────── */
@@ -756,6 +871,9 @@ async function login() {
   busy(true);
   try {
     token = t;
+    const me = await fetch(API + '/user', { headers: ghHeaders() });
+    if (me.status === 401) throw new Error('Token is wrong or expired.');
+    if (!me.ok || String((await me.json()).login || '').toLowerCase() !== REPO.owner.toLowerCase()) throw new Error('This token does not belong to the portfolio owner.');
     const res = await fetch(API + '/repos/' + REPO.owner + '/' + REPO.name, { headers: ghHeaders() });
     if (res.status === 401) throw new Error('Token is wrong or expired.');
     if (!res.ok) throw new Error('This token cannot open the portfolio repo (HTTP ' + res.status + ').');
@@ -774,11 +892,14 @@ async function login() {
     busy(false);
   }
 }
-function enterAdmin() { document.body.classList.add('admin-mode'); }
+function enterAdmin() { document.body.classList.add('admin-mode'); loadMessages(false); }
 function logout() {
   token = '';
   sessionStorage.removeItem('gh_token');
   document.body.classList.remove('admin-mode');
+  messages = [];
+  setCount();
+  closeModal('messagesModal');
   toast('Logged out', 'info');
 }
 
@@ -860,6 +981,7 @@ function openEditProfile() {
   $('p-education').value = a.education || '';
   $('p-status').value = a.status || '';
   $('p-email').value = l.email || '';
+  $('p-phone').value = l.phone || '';
   $('p-linkedin').value = l.linkedin || '';
   $('p-github').value = l.github || '';
   openModal('profileModal');
@@ -872,7 +994,7 @@ async function saveProfile() {
     paragraphs: $('p-about').value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean),
     location: $('p-location').value.trim(), education: $('p-education').value.trim(), status: $('p-status').value.trim()
   };
-  data.links = { email: $('p-email').value.trim(), linkedin: $('p-linkedin').value.trim(), github: $('p-github').value.trim() };
+  data.links = { email: $('p-email').value.trim(), phone: $('p-phone').value.trim(), linkedin: $('p-linkedin').value.trim(), github: $('p-github').value.trim() };
   renderAll();
   if (await saveData('Update profile')) closeModal('profileModal');
 }
@@ -1069,6 +1191,7 @@ function onMarkTap(e) {
 
 document.addEventListener('DOMContentLoaded', () => {
   $('clMark').addEventListener('click', onMarkTap);
+  $('contactForm').addEventListener('submit', sendMessage);
   const rb = $('resumeBtn'), rm = $('resumeMenu');
   const setMenu = open => { rm.hidden = !open; rb.setAttribute('aria-expanded', open ? 'true' : 'false'); };
   rb.addEventListener('click', e => { e.stopPropagation(); setMenu(rm.hidden); if (!rm.hidden) rm.querySelector('a').focus(); });
