@@ -133,7 +133,7 @@
       "name": "VM Deployment with Jenkins and Ansible",
       "badge": "Training",
       "featured": false,
-      "desc": "Jenkins builds the WAR file and Ansible roles install Java and Tomcat and deploy the app to 3 Linux VMs, one server at a time, so every server is set up the same way.",
+      "desc": "Jenkins builds the WAR file, then an Ansible playbook installs Java and Tomcat on Linux servers and deploys the app, so every server is set up the same way.",
       "tags": [
         "Jenkins",
         "Ansible",
