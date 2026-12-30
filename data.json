@@ -4,6 +4,7 @@
     "badge": "Open to DevOps & Cloud roles",
     "title": "DevOps Engineer (Fresher)",
     "desc": "B.Tech IT graduate (2026) with hands-on AWS DevOps training. I build CI/CD pipelines with Jenkins, deploy with Docker, Kubernetes and Ansible, and I built Deploy Doctor, a Python tool that explains failed Jenkins builds.",
+    "summary": "I am a DevOps fresher who likes to automate things. I build CI/CD pipelines with Jenkins, Docker and Kubernetes on AWS, and I made Deploy Doctor to explain failed Jenkins builds.",
     "terminal": "git push origin main && echo \"learning every day\""
   },
   "stats": [
@@ -16,7 +17,7 @@
       "label": "Tools & Tech"
     },
     {
-      "num": "4 mo",
+      "num": "4 months",
       "label": "AWS DevOps Training"
     }
   ],
@@ -27,7 +28,7 @@
       "After the training I built my own project, Deploy Doctor. It watches Jenkins, reads the log of every failed build and sends the cause and the fix to Telegram.",
       "Right now I am improving my Python and shell scripting, and I am looking for an entry-level DevOps or Cloud role where I can learn and contribute."
     ],
-    "location": "Hyderabad, India",
+    "location": "Machilipatnam, India",
     "education": "B.Tech IT, 2026 · CGPA 7.85",
     "status": "Open to Work ✓"
   },
