@@ -103,7 +103,7 @@
       "name": "Deploy Doctor – Jenkins Build Failure Assistant",
       "badge": "Own project",
       "featured": true,
-      "desc": "When a Jenkins build fails, Deploy Doctor reads the console log, finds the cause using 10 rules for common errors (Maven, port in use, permissions, memory, disk, Docker, Git) and sends the problem, the error line and the fix to Telegram. It checks Jenkins every 30 seconds through the REST API, saves every failure in SQLite so the same build never alerts twice, and shows the history on a Flask dashboard. Covered by 9 pytest tests.",
+      "desc": "A Python tool that watches Jenkins. When a build fails, it reads the console log, matches it against 10 rules for common errors (Maven, port in use, permissions, memory, disk, Docker, Git) and sends the cause, the error line and the fix to Telegram. Every failure is saved in SQLite so you get only one alert per build, and a Flask dashboard shows the history. Tested with pytest.",
       "tags": [
         "Python",
         "Jenkins REST API",
@@ -112,7 +112,8 @@
         "Telegram Bot API",
         "pytest"
       ],
-      "github": "https://github.com/Cherry36/deploy-doctor"
+      "github": "https://github.com/Cherry36/deploy-doctor",
+      "image": "images/deploy-doctor-jenkins-build-failure-assi-1798624775652.png"
     },
     {
       "icon": "🐳",
