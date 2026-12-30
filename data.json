@@ -184,14 +184,19 @@
     ]
   },
   "theme": {
+    "showPhoto": false,
     "bg": "#f6ecd9",
     "card": "#fff7ed",
     "ink": "#3b1d0e",
     "muted": "#5b3a24",
+    "line": "#3b1d0e",
     "accent": "#c2410c",
     "accent2": "#facc15",
     "headFont": "Fraunces",
     "bodyFont": "DM Sans",
-    "showPhoto": true
+    "radius": 14,
+    "shadow": "hard",
+    "bw": 2,
+    "pattern": "none"
   }
 }
