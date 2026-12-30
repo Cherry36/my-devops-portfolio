@@ -119,7 +119,7 @@
       "name": "CI/CD with Docker, Kubernetes and Jenkins",
       "badge": "Training",
       "featured": false,
-      "desc": "A Jenkins pipeline builds a Java app with Maven, packs it into a Docker image with Tomcat, pushes it to Docker Hub and deploys it to Kubernetes with Helm. Rolling updates keep the app up during a release, and an HPA scales pods with CPU load.",
+      "desc": "A Jenkins pipeline builds a Java app with Maven, packs it into a Docker image, pushes it to Docker Hub and deploys it to a Kubernetes cluster using a Helm chart.",
       "tags": [
         "Jenkins",
         "Docker",
