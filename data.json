@@ -112,8 +112,7 @@
         "Telegram Bot API",
         "pytest"
       ],
-      "github": "https://github.com/Cherry36/deploy-doctor",
-      "image": "images/deploy-doctor-jenkins-build-failure-assi-1798624775652.png"
+      "github": "https://github.com/Cherry36/deploy-doctor"
     },
     {
       "icon": "🐳",
