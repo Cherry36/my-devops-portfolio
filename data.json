@@ -162,7 +162,7 @@
       "name": "Manual DevOps Setup",
       "badge": "Training",
       "featured": false,
-      "desc": "A Java web app taken through the full flow by hand: built with Maven, checked with SonarQube, stored in JFrog Artifactory and deployed to Tomcat.",
+      "desc": "The same flow done step by step by hand to learn each tool: build with Maven, scan with SonarQube, store in JFrog Artifactory and deploy to Tomcat.",
       "tags": [
         "Maven",
         "SonarQube",
