@@ -4,6 +4,7 @@
     "badge": "Open to DevOps & Cloud roles",
     "title": "DevOps Engineer (Fresher)",
     "desc": "B.Tech IT graduate (2026) with hands-on AWS DevOps training. I build CI/CD pipelines with Jenkins, deploy with Docker, Kubernetes and Ansible, and I built Deploy Doctor, a Python tool that explains failed Jenkins builds.",
+    "summary": "I am a DevOps fresher who likes to automate things. I build CI/CD pipelines with Jenkins, Docker and Kubernetes on AWS, and I made Deploy Doctor to explain failed Jenkins builds.",
     "terminal": "git push origin main && echo \"learning every day\""
   },
   "stats": [
@@ -16,7 +17,7 @@
       "label": "Tools & Tech"
     },
     {
-      "num": "4 mo",
+      "num": "4 months",
       "label": "AWS DevOps Training"
     }
   ],
@@ -33,6 +34,7 @@
   },
   "links": {
     "email": "charant779@gmail.com",
+    "phone": "+91 85209 28835",
     "linkedin": "https://www.linkedin.com/in/charan-teja-gadde",
     "github": "https://github.com/Cherry36"
   },
